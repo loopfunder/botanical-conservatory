@@ -1,0 +1,2263 @@
+{
+  "version": 1,
+  "project": "botanical-conservatory",
+  "generated_by": "tools/registry/build-parts-index.mjs",
+  "counts": {
+    "total": 30,
+    "built": 0,
+    "open": 30
+  },
+  "credits": [],
+  "items": [
+    {
+      "id": "b001",
+      "item_id": "b001",
+      "title": "Victorian Staghorn Fern Alcove",
+      "wing": "Fernery Wing",
+      "tier": "starter",
+      "points": 2,
+      "family": "fern-alcove",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        34.7
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 7,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b001.svg",
+      "detail": {
+        "summary": "Tiered cast-iron fern stand and weathered mossy limestone plinth displaying cascading Platycerium staghorn fronds mounted on charred cedar slabs with brass misting nozzles.",
+        "wing": "Fernery Wing",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Combines sculpted forked fronds, mossy stone curb work, and dark wrought-iron scrollwork in a compact bay."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b001.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b001/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Weathered limestone plinth, forged dark-iron stand, charred cedar mounts, lush forked Platycerium fronds, and brass mist pipes.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b002",
+      "item_id": "b002",
+      "title": "Giant Bird-of-Paradise Pavilion",
+      "wing": "Palm Nave",
+      "tier": "starter",
+      "points": 2,
+      "family": "tropical-palm",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        57.5
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 1,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b002.svg",
+      "detail": {
+        "summary": "Clumping Strelitzia nicolai paddle-shaped split leaves and dark-blue-and-white crane bracts rising from a fluted octagonal terracotta planter with bronze bracing.",
+        "wing": "Palm Nave",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Broad curved leaf blades with natural wind-splits read crisply under sunlit glasshouse shadows."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b002.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b002/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Fluted octagonal terracotta urn, damp soil bed, arching Strelitzia stalks, split paddle leaves, and bronze support ring.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b003",
+      "item_id": "b003",
+      "title": "Ancient Japanese Black Pine Bonsai Basin",
+      "wing": "Rotunda Alcove",
+      "tier": "starter",
+      "points": 2,
+      "family": "bonsai-basin",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -8.91,
+        0,
+        8.91
+      ],
+      "facing_rad": 2.356194490192345,
+      "side": "west",
+      "order": 13,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b003.svg",
+      "detail": {
+        "summary": "Gnarled Pinus thunbergii windswept trunk with layered needle pads planted in a wide dark stoneware basin atop a carved granite pedestal and raked river-gravel tray.",
+        "wing": "Rotunda Alcove",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Sculpted bark grain, stone pedestal bevels, and layered foliage pads showcase high-craft organic modeling."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b003.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b003/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Carved granite pedestal, dark glazed stoneware bonsai tray, twisted pine trunk with rough bark, and dense needle clouds.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b004",
+      "item_id": "b004",
+      "title": "Nepenthes Hanging Pitcher Arbour",
+      "wing": "Fernery Wing",
+      "tier": "starter",
+      "points": 2,
+      "family": "hanging-arbour",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        34.7
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 8,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b004.svg",
+      "detail": {
+        "summary": "Arched Victorian wrought-iron pergola suspending copper wire baskets of mottled crimson-and-olive Nepenthes pitcher plants over damp moss-lined slate drip troughs.",
+        "wing": "Fernery Wing",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Swept iron ribs framing suspended botanical pitchers deliver strong silhouette and vertical layering."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b004.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b004/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Dark iron arch frame, suspended woven copper baskets, curling tendrils with speckled pitchers, and wet slate catch basin.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b005",
+      "item_id": "b005",
+      "title": "White Moth Orchid Glass Terrarium",
+      "wing": "Orchid Gallery",
+      "tier": "starter",
+      "points": 2,
+      "family": "wardian-terrarium",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        -19.5
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 19,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b005.svg",
+      "detail": {
+        "summary": "Faceted leaded-brass Wardian glass display case on turned cast-iron legs housing arching white Phalaenopsis orchid sprays rooted in mossy driftwood bark.",
+        "wing": "Orchid Gallery",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Pairs crisp Victorian glass-and-brass joinery with delicate sculpted orchid petals and aerial roots."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b005.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b005/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Turned cast-iron table base, faceted brass-framed glass cloche, mossy driftwood log, and arching moth orchid blooms.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b006",
+      "item_id": "b006",
+      "title": "Mediterranean Olive & Terracotta Court",
+      "wing": "Arid Pavilion",
+      "tier": "starter",
+      "points": 2,
+      "family": "mediterranean-court",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        -42.3
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 25,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b006.svg",
+      "detail": {
+        "summary": "Sculptural twisted Olea europaea olive tree in a banded Tuscan terracotta urn surrounded by rosemary herb planters, warm limestone cobbles, and weathered copper watering cans.",
+        "wing": "Arid Pavilion",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Silvery-sage olive canopy against warm terracotta and limestone creates grounded, non-pastel sunlit contrast."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b006.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b006/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Knotted olive trunk, banded Tuscan terracotta urn, rosemary pots, limestone flags, and aged copper watering can.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b007",
+      "item_id": "b007",
+      "title": "Tasmanian Tree Fern & Moss Grotto",
+      "wing": "Fernery Wing",
+      "tier": "standard",
+      "points": 4,
+      "family": "tree-fern-grotto",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        27.1
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 9,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b007.svg",
+      "detail": {
+        "summary": "Twin fibrous-trunked Dicksonia antarctica tree ferns unfurling wide lacy frond crowns above a terraced wet basalt grotto with trickling stone spout and emerald moss pillows.",
+        "wing": "Fernery Wing",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Layered radiating fern fronds and damp dark basalt terraces anchor the Fernery Wing atmosphere."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b007.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b007/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Terraced wet basalt rockery, carved bronze water spout, twin fibrous tree fern trunks, and radiating arched fronds.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b008",
+      "item_id": "b008",
+      "title": "Crimson Camellia Iron Trellis Arch",
+      "wing": "Palm Nave",
+      "tier": "starter",
+      "points": 2,
+      "family": "trellis-arch",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        57.5
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 2,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b008.svg",
+      "detail": {
+        "summary": "Ornate dark-green cast-iron espalier arch trained with glossy dark-leaved Camellia japonica shrubs bearing deep crimson blossoms over a carved limestone bench curb.",
+        "wing": "Palm Nave",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Curved iron espalier ribs clothed in glossy foliage and deep red camellias frame the Palm Nave entry."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b008.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b008/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Cast-iron lattice arch, stone bench curb, woody camellia stems, glossy dark leaves, and multi-petaled crimson blooms.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b009",
+      "item_id": "b009",
+      "title": "Desert Agave & Basalt Rockery",
+      "wing": "Arid Pavilion",
+      "tier": "starter",
+      "points": 2,
+      "family": "desert-rockery",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        -42.3
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 26,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b009.svg",
+      "detail": {
+        "summary": "Architectural blue-grey Agave americana rosettes and ribbed golden barrel cacti arranged among fractured dark volcanic basalt boulders, crushed ochre gravel, and weathered iron curbing.",
+        "wing": "Arid Pavilion",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Sharp agave geometry and faceted volcanic rock give crisp shadow lines in the sunlit Arid Pavilion."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b009.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b009/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Iron-edged gravel bed, fractured dark basalt boulders, blue-grey toothed agave rosettes, and ribbed barrel cacti.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b010",
+      "item_id": "b010",
+      "title": "Lotus & Koi Stone Reflecting Basin",
+      "wing": "Rotunda Alcove",
+      "tier": "standard",
+      "points": 4,
+      "family": "water-basin",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        8.91,
+        0,
+        8.91
+      ],
+      "facing_rad": -2.356194490192345,
+      "side": "east",
+      "order": 14,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b010.svg",
+      "detail": {
+        "summary": "Raised carved travertine water tank with bronze lion-head overflow spout, broad floating Nelumbo lotus pads, pale blush blossoms, and submerged dark river pebbles.",
+        "wing": "Rotunda Alcove",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Reflective water surface, carved stone coping, and broad sculpted lotus leaves enrich the Rotunda."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b010.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b010/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Octagonal travertine water basin, patinated bronze spout, floating ribbed lotus pads, upright buds, and stone coping.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b011",
+      "item_id": "b011",
+      "title": "Kentia Palm Cast-Iron Urn Pair",
+      "wing": "Palm Nave",
+      "tier": "starter",
+      "points": 2,
+      "family": "tropical-palm",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        49.9
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 3,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b011.svg",
+      "detail": {
+        "summary": "Twin stately Howea forsteriana Kentia palms arching gracefully from fluted Victorian black-iron Medici urns flanking a mossy limestone pedestal walkway.",
+        "wing": "Palm Nave",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Classic symmetrical Victorian palm urns establish strong architectural rhythm down the South Nave."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b011.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b011/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Two fluted black cast-iron Medici urns on stone plinths with graceful arching pinnate Kentia palm fronds.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b012",
+      "item_id": "b012",
+      "title": "Royal Traveller's Palm Fan Bed",
+      "wing": "Palm Nave",
+      "tier": "standard",
+      "points": 4,
+      "family": "tropical-palm",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        49.9
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 4,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b012.svg",
+      "detail": {
+        "summary": "Dramatic planar fan of Ravenala madagascariensis stems rising from a terraced brick-and-limestone raised bed edged with brass specimen plaques and philodendron undergrowth.",
+        "wing": "Palm Nave",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Iconic fan-shaped palm silhouette creates an unmistakable architectural centerpiece."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b012.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b012/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Terraced brick-and-stone bed, brass botanical plaque, fan-arrayed Ravenala petioles, split leaves, and lush groundcover.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b013",
+      "item_id": "b013",
+      "title": "Monstera Deliciosa Iron Pillar Totem",
+      "wing": "Palm Nave",
+      "tier": "starter",
+      "points": 2,
+      "family": "tropical-palm",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        42.3
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 5,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b013.svg",
+      "detail": {
+        "summary": "Fenestrated giant Monstera deliciosa climbing a moss-wrapped Victorian cast-iron column with trailing aerial roots descending into a dark cedar slat planter box.",
+        "wing": "Palm Nave",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Perforated tropical leaves wrapping a fluted iron totem balance botanical realism and Victorian hardware."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b013.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b013/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Dark cedar slat planter with iron corners, moss-bound fluted iron column, aerial roots, and fenestrated Monstera leaves.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b014",
+      "item_id": "b014",
+      "title": "Banyan Fig Aerial Root Rotunda Pillar",
+      "wing": "Palm Nave",
+      "tier": "showcase",
+      "points": 6,
+      "family": "tropical-palm",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        42.3
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 6,
+      "height_band": {
+        "min_m": 2.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b014.svg",
+      "detail": {
+        "summary": "Monumental indoor Ficus benghalensis specimen sending braided aerial roots over a tiered stone plinth and encircling bronze bench beneath a dense vaulted leaf canopy.",
+        "wing": "Palm Nave",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 65,
+          "model": "heavy",
+          "label": "showcase bay",
+          "why": "Braided sculptural aerial roots and an overarching canopy reward full showcase geometry and PBR bark craft."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 2.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b014.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b014/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Tiered limestone plinth, curved bronze bench, braided Ficus prop roots, muscular trunk, and wide layered leaf canopy.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b015",
+      "item_id": "b015",
+      "title": "Maidenhair Fern & Slate Waterfall Alcove",
+      "wing": "Fernery Wing",
+      "tier": "standard",
+      "points": 4,
+      "family": "fern-alcove",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        27.1
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 10,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b015.svg",
+      "detail": {
+        "summary": "Stepped wet Welsh slate cascade trickling into a stone catch-basin framed by delicate Adiantum maidenhair ferns, liverwort cushions, and patinated copper piping.",
+        "wing": "Fernery Wing",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Glossy wet slate ledges and fine dark-stemmed ferns showcase roughness contrast under Cycles lighting."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b015.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b015/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Stepped dark Welsh slate waterfall ledges, stone catch pool, aged copper feed pipe, moss cushions, and airy fern sprays.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b016",
+      "item_id": "b016",
+      "title": "Cycas Revoluta Ancient Cycad Mound",
+      "wing": "Fernery Wing",
+      "tier": "starter",
+      "points": 2,
+      "family": "fern-alcove",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        19.5
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 11,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b016.svg",
+      "detail": {
+        "summary": "Prehistoric sago cycad cluster with rough pineapple-textured trunks and stiff dark-emerald feather fronds rising from a mossy limestone boulder mound.",
+        "wing": "Fernery Wing",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Armored cycad trunks and radial rosette crowns make a bold, sculptural starter bay."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b016.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b016/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Mossy limestone boulder mound, three textured sago cycad trunks of varied height, and stiff radial feather frond crowns.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b017",
+      "item_id": "b017",
+      "title": "Glass Bell-Jar Filmy Fern Cabinet",
+      "wing": "Fernery Wing",
+      "tier": "standard",
+      "points": 4,
+      "family": "wardian-terrarium",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        19.5
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 12,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b017.svg",
+      "detail": {
+        "summary": "Victorian mahogany-and-brass botanical specimen table topped with blown glass cloches sheltering translucent filmy ferns, brass hygrometer dials, and stone mist trays.",
+        "wing": "Fernery Wing",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Intricate Victorian scientific instruments paired with botanical cloches give the Fernery Wing curatorial depth."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b017.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b017/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Turned mahogany specimen bench, slate drip tray, three glass bell-jar cloches over delicate ferns, and brass hygrometer.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b018",
+      "item_id": "b018",
+      "title": "Giant Amazon Water Lily Tank",
+      "wing": "Rotunda Alcove",
+      "tier": "showcase",
+      "points": 6,
+      "family": "water-basin",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -12.6,
+        0,
+        0
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 15,
+      "height_band": {
+        "min_m": 2.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b018.svg",
+      "detail": {
+        "summary": "Circular Victorian stone-and-iron heated aquatic tank displaying colossal ribbed Victoria amazonica lily pads with upturned rims, notched drainage channels, and nocturnal white blooms.",
+        "wing": "Rotunda Alcove",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 65,
+          "model": "heavy",
+          "label": "showcase bay",
+          "why": "Iconic Kew-style architectural lily pads with radial underside ribs and heated iron tank rim anchor the Rotunda."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 2.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b018.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b018/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Circular carved stone-and-iron heated tank, brass thermometer post, giant upturned Victoria lily pads, and lotus blooms.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b019",
+      "item_id": "b019",
+      "title": "Centenary Canary Date Palm Pedestal",
+      "wing": "Rotunda Alcove",
+      "tier": "showcase",
+      "points": 6,
+      "family": "tropical-palm",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        12.6,
+        0,
+        0
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 16,
+      "height_band": {
+        "min_m": 2.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b019.svg",
+      "detail": {
+        "summary": "Towering Phoenix canariensis specimen reaching toward the dome with diamond-patterned bark trunk and sweeping arched crown anchored in an octagonal Portland stone curb with brass rail.",
+        "wing": "Rotunda Alcove",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 65,
+          "model": "heavy",
+          "label": "showcase bay",
+          "why": "Full 8.5 m height majesty with diamond-cut palm trunk geometry and sweeping crown fronds for the central dome."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 2.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b019.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b019/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Octagonal Portland stone curb, turned brass rail, diamond-patterned Canary palm trunk, and sweeping pinnate crown.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b020",
+      "item_id": "b020",
+      "title": "Victorian Brass Armillary & Herb Parterre",
+      "wing": "Rotunda Alcove",
+      "tier": "standard",
+      "points": 4,
+      "family": "trellis-arch",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -8.91,
+        0,
+        -8.91
+      ],
+      "facing_rad": 0.7853981633974483,
+      "side": "west",
+      "order": 17,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b020.svg",
+      "detail": {
+        "summary": "Formal radial parterre of clipped boxwood, lavender, and sage beds set in dark soil around a weathered brass botanical sundial armillary on a fluted limestone plinth.",
+        "wing": "Rotunda Alcove",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Precision brass rings framed by textured clipped hedging and stone edging fit the Rotunda symmetry."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b020.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b020/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Low limestone parterre curbs, dark soil beds, clipped boxwood and lavender mounds, fluted stone plinth, and brass armillary.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b021",
+      "item_id": "b021",
+      "title": "Weeping Jade Vine Iron Pergola",
+      "wing": "Rotunda Alcove",
+      "tier": "showcase",
+      "points": 6,
+      "family": "hanging-arbour",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        8.91,
+        0,
+        -8.91
+      ],
+      "facing_rad": -0.7853981633974483,
+      "side": "east",
+      "order": 18,
+      "height_band": {
+        "min_m": 2.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b021.svg",
+      "detail": {
+        "summary": "Soaring curved cast-iron pergola draped in woody Strongylodon macrobotrys vines and pendulous turquoise-jade claw-shaped blossom racemes over a mossy carved stone bench.",
+        "wing": "Rotunda Alcove",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 65,
+          "model": "heavy",
+          "label": "showcase bay",
+          "why": "Sweeping Victorian ironwork curtained with hanging botanical clusters creates dramatic vertical drama in the Rotunda."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 2.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b021.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b021/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Ornate curved cast-iron pergola, mossy stone bench, gnarled woody vines, dense trifoliate canopy, and hanging jade racemes.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b022",
+      "item_id": "b022",
+      "title": "Vanilla Vine Cedar Lattice Pavilion",
+      "wing": "Orchid Gallery",
+      "tier": "standard",
+      "points": 4,
+      "family": "trellis-arch",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        -19.5
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 20,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b022.svg",
+      "detail": {
+        "summary": "Hexagonal cedar-and-iron lattice tower entwined with fleshy Vanilla planifolia orchid vines, hanging aerial roots, cream blossoms, and terracotta drip trays.",
+        "wing": "Orchid Gallery",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Clean hexagonal timber-and-iron lattice clothed in climbing orchid vines anchors the Orchid Gallery entry."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b022.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b022/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Terracotta drip plinth, hexagonal dark cedar lattice frame with iron brackets, climbing vanilla vines, and pale orchid flowers.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b023",
+      "item_id": "b023",
+      "title": "Slipper Orchid Mossy Limestone Shelf",
+      "wing": "Orchid Gallery",
+      "tier": "starter",
+      "points": 2,
+      "family": "wardian-terrarium",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        -27.1
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 21,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b023.svg",
+      "detail": {
+        "summary": "Tiered carved limestone display benches holding glazed celadon ceramic pots of mottled-leaf Paphiopedilum lady-slipper orchids with engraved brass taxonomic labels.",
+        "wing": "Orchid Gallery",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Stepped gallery shelving with glazed stoneware pots and sculpted slipper blossoms keeps silhouettes crisp."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b023.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b023/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Tiered mossy limestone gallery bench, glazed celadon and stoneware pots, mottled orchid leaves, and sculpted slipper blooms.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b024",
+      "item_id": "b024",
+      "title": "Bromeliad Epiphyte Driftwood Branch",
+      "wing": "Orchid Gallery",
+      "tier": "standard",
+      "points": 4,
+      "family": "hanging-arbour",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        -27.1
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 22,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b024.svg",
+      "detail": {
+        "summary": "Sculptural bleached ironwood branch bolted to a wrought-iron armature laden with crimson-bracted Guzmania, silvery Tillandsia air plants, and trailing Spanish moss.",
+        "wing": "Orchid Gallery",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Gnarled weathered driftwood paired with vivid botanical bromeliad rosettes rewards detailed sculpting and PBR grain."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b024.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b024/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Limestone base, forged iron saddle armature, weathered branching driftwood trunk, crimson bromeliads, and hanging moss.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b025",
+      "item_id": "b025",
+      "title": "Black Bat Flower Shadow Bed",
+      "wing": "Orchid Gallery",
+      "tier": "starter",
+      "points": 2,
+      "family": "fern-alcove",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        -34.7
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 23,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b025.svg",
+      "detail": {
+        "summary": "Low cast-iron edged shade bed displaying exotic Tacca chantrieri black bat flowers with long filamentous whiskers amidst glossy dark-green calathea foliage.",
+        "wing": "Orchid Gallery",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Dramatic dark-burgundy sculptural blossoms over lush broad foliage bring quiet Victorian curiosity to the gallery."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b025.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b025/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Cast-iron scalloped edging, dark humus soil bed, broad ribbed foliage clumps, and sculpted dark bat-flower bracts with whiskers.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b026",
+      "item_id": "b026",
+      "title": "Tiered Brass Wardian Orchid Case Bank",
+      "wing": "Orchid Gallery",
+      "tier": "showcase",
+      "points": 6,
+      "family": "wardian-terrarium",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        -34.7
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 24,
+      "height_band": {
+        "min_m": 2.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b026.svg",
+      "detail": {
+        "summary": "Grand multi-bay Victorian mahogany and leaded-brass Wardian conservatory cabinet filled with rare Cattleya and Vanda orchids, brass ventilation louvres, and copper heating coils.",
+        "wing": "Orchid Gallery",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 65,
+          "model": "heavy",
+          "label": "showcase bay",
+          "why": "Signature architectural centerpiece for the Orchid Gallery combining Victorian cabinetmaking, glasswork, and layered orchids."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 2.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b026.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b026/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Carved mahogany cabinet base, copper hot-water pipes, multi-bay leaded-brass glass roof, louvred vents, and tiered rare orchids.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b027",
+      "item_id": "b027",
+      "title": "Saguaro & Organ Pipe Cactus Terrace",
+      "wing": "Arid Pavilion",
+      "tier": "standard",
+      "points": 4,
+      "family": "desert-rockery",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        -49.9
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 27,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b027.svg",
+      "detail": {
+        "summary": "Ribbed columnar Carnegiea and Stenocereus cacti standing in stepped ochre sandstone terraces with weathered terracotta shards and iron sun-gauge posts.",
+        "wing": "Arid Pavilion",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Deeply fluted cactus ribs and stratified sandstone ledges catch dramatic low-angle sunlight."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b027.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b027/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Stepped ochre sandstone retaining walls, gravel mulch, fluted branching saguaro and organ-pipe cacti, and iron sun-gauge.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b028",
+      "item_id": "b028",
+      "title": "Madagascar Pachypodium & Red Sandstone Mound",
+      "wing": "Arid Pavilion",
+      "tier": "standard",
+      "points": 4,
+      "family": "desert-rockery",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        -49.9
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 28,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b028.svg",
+      "detail": {
+        "summary": "Bottle-trunked spiny Pachypodium palms and sculpted euphorbia specimens rooted in stratified red desert sandstone ledges and iron-rimmed gravel beds.",
+        "wing": "Arid Pavilion",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Swollen caudex silhouettes and warm iron-oxide sandstone bring arid botanical diversity."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b028.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b028/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Iron-rimmed red gravel bed, stratified red sandstone slabs, swollen Pachypodium trunks with crown tufts, and candelabra euphorbia.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b029",
+      "item_id": "b029",
+      "title": "Aloe Dichotoma Quiver Tree Plinth",
+      "wing": "Arid Pavilion",
+      "tier": "standard",
+      "points": 4,
+      "family": "desert-rockery",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        -7.2,
+        0,
+        -57.5
+      ],
+      "facing_rad": 1.5707963267948966,
+      "side": "west",
+      "order": 29,
+      "height_band": {
+        "min_m": 1.5,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b029.svg",
+      "detail": {
+        "summary": "Forked golden-barked quiver tree with sculptural rosettes rising from a dry-stacked slate retaining wall flanked by jade plants and weathered bronze thermometers.",
+        "wing": "Arid Pavilion",
+        "tier": "standard",
+        "effort": {
+          "minutes": 40,
+          "model": "standard",
+          "label": "standard bay",
+          "why": "Dichotomous branching geometry and golden flaking bark create a sculptural focal point."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.5,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b029.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b029/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Dry-stacked dark slate wall, forked golden-barked quiver tree, fleshy terminal aloe rosettes, jade shrubs, and bronze gauge.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "b030",
+      "item_id": "b030",
+      "title": "Potted Citrus & Seville Orange Orangerie Box",
+      "wing": "Arid Pavilion",
+      "tier": "starter",
+      "points": 2,
+      "family": "mediterranean-court",
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "bay_center": [
+        7.2,
+        0,
+        -57.5
+      ],
+      "facing_rad": -1.5707963267948966,
+      "side": "east",
+      "order": 30,
+      "height_band": {
+        "min_m": 1.2,
+        "max_m": 8.5
+      },
+      "envelope": {
+        "min": [
+          -3,
+          -0.01,
+          -3
+        ],
+        "max": [
+          3,
+          8.52,
+          3
+        ]
+      },
+      "preview": "thumbs/slot-b030.svg",
+      "detail": {
+        "summary": "Pair of fruiting bitter-orange trees planted in traditional slatted Versailles dark-oak planter boxes with forged iron corner straps and terracotta mulch saucers.",
+        "wing": "Arid Pavilion",
+        "tier": "starter",
+        "effort": {
+          "minutes": 25,
+          "model": "standard",
+          "label": "starter bay",
+          "why": "Classic slatted Versailles timber boxes and glossy fruiting citrus crowns cap the sunlit North Apse."
+        },
+        "slot_box": {
+          "min": [
+            -3,
+            -0.01,
+            -3
+          ],
+          "max": [
+            3,
+            8.52,
+            3
+          ]
+        },
+        "height_band": {
+          "min_m": 1.2,
+          "max_m": 8.5
+        },
+        "preview": "thumbs/slot-b030.svg",
+        "needs": [
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b030/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+          "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+          "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+          "Two slatted dark-oak Versailles boxes with iron ball finials and straps, knotted citrus trunks, dense dark canopy, and ripe oranges.",
+          "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+        ]
+      },
+      "part": null,
+      "geometry": null
+    }
+  ]
+}

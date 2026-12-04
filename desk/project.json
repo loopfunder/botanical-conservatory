@@ -1,0 +1,64 @@
+{
+  "slug": "botanical-conservatory",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "capability_rung": 3,
+  "licence": "Apache-2.0 (code), CC0-1.0 or CC-BY-4.0 (specimen bays)",
+  "note": "Rung 3 Victorian iron-and-glass botanical conservatory verified in the pinned Node 22 sandbox plus Modal L4 Cycles visual jury.",
+  "assets": {
+    "max_asset_bytes": 52428800,
+    "allowed_media_types": [
+      "model/gltf-binary",
+      "model/gltf+json",
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ]
+  },
+  "slots": [
+    {
+      "pattern": "^parts/(?<item>b(?:00[1-9]|0[1-2][0-9]|030))/(?<rel>.+)$",
+      "item_id": "{item}",
+      "kind": "bundle",
+      "max_bytes": 2097152,
+      "max_files": 2,
+      "description": "One Glasshouse botanical specimen bay bundle under parts/b001/ through parts/b030/ containing only part.gltf and part.json (2 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+    }
+  ],
+  "sandbox": {
+    "image": "docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "stage": "botanical-bay",
+    "timeout_seconds": 20,
+    "memory_mb": 512,
+    "cpus": 2,
+    "pids_limit": 64,
+    "max_output_bytes": 65536,
+    "max_verdict_bytes": 16384,
+    "tmpfs_mb": 64,
+    "command": [
+      "node",
+      "/work/base/tools/desk-check/sandbox-entry.mjs"
+    ]
+  },
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "vendor/**",
+    "thumbs/**",
+    "shots/**",
+    "index.html",
+    "parts/index.json",
+    "package.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-ASSETS",
+    ".gitignore"
+  ]
+}

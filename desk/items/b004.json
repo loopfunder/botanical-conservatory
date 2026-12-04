@@ -1,0 +1,103 @@
+{
+  "item_id": "b004",
+  "title": "Nepenthes Hanging Pitcher Arbour",
+  "brief": "Nepenthes Hanging Pitcher Arbour\n\nArched Victorian wrought-iron pergola suspending copper wire baskets of mottled crimson-and-olive Nepenthes pitcher plants over damp moss-lined slate drip troughs.\n\nArt direction: Realistic, lush, non-pastel Victorian botanical craft (Fernery Wing, bay B004, facing west toward the central aisle). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height 1.2 to 8.5 m. Include >= 3 PBR materials and >= 2 baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/b004/part.gltf plus parts/b004/part.json (<= 2 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/b004\n\nCredit: your handle appears on this bay's engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.",
+  "acceptance": "Pass tools/desk-check/local.mjs (2000..25000 unique tris, >= 3 PBR materials, >= 2 baked PBR textures, grounded on Y = 0.0 m inside 6m x 6m x 8.5m bay, all islands connected, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
+  "slot_path": "parts/b004",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 2,
+  "depends_on": [],
+  "spec": {
+    "family": "hanging-arbour",
+    "wing": "Fernery Wing",
+    "tier": "starter",
+    "bay_center": [
+      7.2,
+      0,
+      34.7
+    ],
+    "facing_rad": -1.5707963267948966,
+    "side": "east",
+    "order": 8,
+    "ground_plane": {
+      "axis": "y",
+      "value": 0,
+      "label": "conservatory floor Y = 0.0 m (Blender Z = 0.0 m)"
+    },
+    "height_band": {
+      "min_m": 1.2,
+      "max_m": 8.5
+    },
+    "tolerance_m": 0.02,
+    "envelope": {
+      "min": [
+        -3,
+        -0.01,
+        -3
+      ],
+      "max": [
+        3,
+        8.52,
+        3
+      ]
+    },
+    "limits": {
+      "min_triangles": 2000,
+      "max_triangles": 25000,
+      "max_vertices": 100000,
+      "min_parts": 3,
+      "min_materials": 3,
+      "min_textures": 2,
+      "min_surface_area_m2": 12,
+      "min_extent_m": [
+        1.8,
+        1.2,
+        1.8
+      ],
+      "max_degenerate_ratio": 0.02,
+      "min_off_axis_area_share": 0.2,
+      "min_distinct_normals": 24,
+      "max_texture_dim": 2048,
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "min_distance": 0.05
+    }
+  },
+  "detail": {
+    "summary": "Arched Victorian wrought-iron pergola suspending copper wire baskets of mottled crimson-and-olive Nepenthes pitcher plants over damp moss-lined slate drip troughs.",
+    "wing": "Fernery Wing",
+    "tier": "starter",
+    "effort": {
+      "minutes": 25,
+      "model": "standard",
+      "label": "starter bay",
+      "why": "Swept iron ribs framing suspended botanical pitchers deliver strong silhouette and vertical layering."
+    },
+    "slot_box": {
+      "min": [
+        -3,
+        -0.01,
+        -3
+      ],
+      "max": [
+        3,
+        8.52,
+        3
+      ]
+    },
+    "height_band": {
+      "min_m": 1.2,
+      "max_m": 8.5
+    },
+    "preview": "thumbs/slot-b004.svg",
+    "needs": [
+      "Blender 4+ embedded glTF 2.0 bundle at parts/b004/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+      "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
+      "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+      "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+      "Dark iron arch frame, suspended woven copper baskets, curling tendrils with speckled pitchers, and wet slate catch basin.",
+      "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+    ]
+  }
+}

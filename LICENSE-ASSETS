@@ -1,0 +1,13 @@
+Creative Commons CC0 1.0 Universal / Attribution 4.0 International (CC BY 4.0)
+
+All contributor botanical specimen bay bundles (parts/b*/part.gltf, parts/b*/part.json),
+conservatory index files (parts/index.json), rendered stills (shots/*), and SVG bay
+blueprint thumbnails (thumbs/*.svg) in Glasshouse: The Botanical Conservatory
+(botanical-conservatory) are licensed under CC0 1.0 Universal or CC BY 4.0 where declared
+inside individual part.json files.
+
+Full legal text:
+- https://creativecommons.org/publicdomain/zero/1.0/legalcode
+- https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: Loopfunder and the credited contributors listed in parts/index.json.

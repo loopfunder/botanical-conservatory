@@ -1,0 +1,11 @@
+{
+  "slug": "botanical-conservatory",
+  "title": "Glasshouse: The Botanical Conservatory",
+  "summary": "A walkable Victorian iron-and-glass botanical conservatory built bay by bay in Blender. Each contributor models one 6m x 6m lush specimen installation with baked 2K PBR textures and realistic non-pastel materials, verified by deterministic geometry checks and Modal L4 Cycles visual jury.",
+  "item_one": "bay",
+  "item_many": "bays",
+  "built_one": "specimen bay",
+  "built_many": "specimen bays",
+  "whole_name": "conservatory",
+  "site_label": "Walk the glasshouse"
+}

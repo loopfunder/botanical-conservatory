@@ -1,0 +1,103 @@
+{
+  "item_id": "b018",
+  "title": "Giant Amazon Water Lily Tank",
+  "brief": "Giant Amazon Water Lily Tank\n\nCircular Victorian stone-and-iron heated aquatic tank displaying colossal ribbed Victoria amazonica lily pads with upturned rims, notched drainage channels, and nocturnal white blooms.\n\nArt direction: Realistic, lush, non-pastel Victorian botanical craft (Rotunda Alcove, bay B018, facing east toward the central aisle). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height 2.5 to 8.5 m. Include >= 4 PBR materials and >= 2 baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/b018/part.gltf plus parts/b018/part.json (<= 2 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/b018\n\nCredit: your handle appears on this bay's engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.",
+  "acceptance": "Pass tools/desk-check/local.mjs (8000..65000 unique tris, >= 4 PBR materials, >= 2 baked PBR textures, grounded on Y = 0.0 m inside 6m x 6m x 8.5m bay, all islands connected, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
+  "slot_path": "parts/b018",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "family": "water-basin",
+    "wing": "Rotunda Alcove",
+    "tier": "showcase",
+    "bay_center": [
+      -12.6,
+      0,
+      0
+    ],
+    "facing_rad": 1.5707963267948966,
+    "side": "west",
+    "order": 15,
+    "ground_plane": {
+      "axis": "y",
+      "value": 0,
+      "label": "conservatory floor Y = 0.0 m (Blender Z = 0.0 m)"
+    },
+    "height_band": {
+      "min_m": 2.5,
+      "max_m": 8.5
+    },
+    "tolerance_m": 0.02,
+    "envelope": {
+      "min": [
+        -3,
+        -0.01,
+        -3
+      ],
+      "max": [
+        3,
+        8.52,
+        3
+      ]
+    },
+    "limits": {
+      "min_triangles": 8000,
+      "max_triangles": 65000,
+      "max_vertices": 195000,
+      "min_parts": 6,
+      "min_materials": 4,
+      "min_textures": 2,
+      "min_surface_area_m2": 32,
+      "min_extent_m": [
+        3,
+        2.5,
+        3
+      ],
+      "max_degenerate_ratio": 0.02,
+      "min_off_axis_area_share": 0.24,
+      "min_distinct_normals": 32,
+      "max_texture_dim": 2048,
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "min_distance": 0.06
+    }
+  },
+  "detail": {
+    "summary": "Circular Victorian stone-and-iron heated aquatic tank displaying colossal ribbed Victoria amazonica lily pads with upturned rims, notched drainage channels, and nocturnal white blooms.",
+    "wing": "Rotunda Alcove",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 65,
+      "model": "heavy",
+      "label": "showcase bay",
+      "why": "Iconic Kew-style architectural lily pads with radial underside ribs and heated iron tank rim anchor the Rotunda."
+    },
+    "slot_box": {
+      "min": [
+        -3,
+        -0.01,
+        -3
+      ],
+      "max": [
+        3,
+        8.52,
+        3
+      ]
+    },
+    "height_band": {
+      "min_m": 2.5,
+      "max_m": 8.5
+    },
+    "preview": "thumbs/slot-b018.svg",
+    "needs": [
+      "Blender 4+ embedded glTF 2.0 bundle at parts/b018/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+      "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
+      "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
+      "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
+      "Circular carved stone-and-iron heated tank, brass thermometer post, giant upturned Victoria lily pads, and lotus blooms.",
+      "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
+    ]
+  }
+}
