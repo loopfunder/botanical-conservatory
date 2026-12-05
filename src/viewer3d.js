@@ -3,8 +3,96 @@
 // Rotunda dome with reflecting fountain, herringbone limestone promenade, 30 symmetrical 6m x 6m
 // botanical specimen bays, Golden Sun / Mist & Dusk atmospheres, and WASD + Auto-Stroll walking.
 import * as THREE from '../vendor/three.mjs';
-import { loadPartModel } from './gltf-loader.js';
+import {
+  detectTextureBudget,
+  disposeObject3D,
+  estimateObjectMemoryBytes,
+  loadPartModel,
+} from './gltf-loader.js';
 import { bayPlacement, CONSERVATORY, wingAtZ } from './conservatory-layout.js';
+
+export const VIEWER_BUDGETS = Object.freeze({
+  MOBILE_MAX_PIXEL_RATIO: 1.5,
+  DESKTOP_MAX_PIXEL_RATIO: 2,
+  MOBILE_MAX_ANISOTROPY: 2,
+  DESKTOP_MAX_ANISOTROPY: 8,
+  MOBILE_SHADOW_MAP_SIZE: 1024,
+  DESKTOP_SHADOW_MAP_SIZE: 2048,
+  MOBILE_MAX_LOADED_BAYS: 8,
+  DESKTOP_MAX_LOADED_BAYS: 30,
+  MOBILE_MAX_MEMORY_BYTES: 128 * 1024 * 1024,
+  DESKTOP_MAX_MEMORY_BYTES: 512 * 1024 * 1024,
+  DEFAULT_BAY_ESTIMATE_BYTES: 12 * 1024 * 1024,
+});
+
+export function getViewerBudget(env = globalThis, hardwareMaxAnisotropy = 4) {
+  const texBudget = detectTextureBudget(env);
+  const hwAniso = Number.isFinite(hardwareMaxAnisotropy) && hardwareMaxAnisotropy >= 1
+    ? hardwareMaxAnisotropy
+    : 1;
+  return {
+    isMobile: texBudget.isMobile,
+    isLowEndMobile: texBudget.isLowEndMobile,
+    maxPixelRatio: texBudget.isMobile
+      ? VIEWER_BUDGETS.MOBILE_MAX_PIXEL_RATIO
+      : VIEWER_BUDGETS.DESKTOP_MAX_PIXEL_RATIO,
+    maxAnisotropy: texBudget.isMobile
+      ? Math.min(VIEWER_BUDGETS.MOBILE_MAX_ANISOTROPY, hwAniso)
+      : Math.min(VIEWER_BUDGETS.DESKTOP_MAX_ANISOTROPY, hwAniso),
+    shadowMapSize: texBudget.isMobile
+      ? VIEWER_BUDGETS.MOBILE_SHADOW_MAP_SIZE
+      : VIEWER_BUDGETS.DESKTOP_SHADOW_MAP_SIZE,
+    maxTextureSize: texBudget.maxTextureSize,
+    maxLoadedBays: texBudget.isMobile
+      ? VIEWER_BUDGETS.MOBILE_MAX_LOADED_BAYS
+      : VIEWER_BUDGETS.DESKTOP_MAX_LOADED_BAYS,
+    maxMemoryBytes: texBudget.isMobile
+      ? VIEWER_BUDGETS.MOBILE_MAX_MEMORY_BYTES
+      : VIEWER_BUDGETS.DESKTOP_MAX_MEMORY_BYTES,
+  };
+}
+
+export function selectNearestBaysWithinBudget({
+  candidates,
+  cameraPos = { x: 0, z: 56 },
+  selectedId = null,
+  visibleIds = null,
+  loadedBytesMap = null,
+  maxLoadedBays = VIEWER_BUDGETS.MOBILE_MAX_LOADED_BAYS,
+  maxMemoryBytes = VIEWER_BUDGETS.MOBILE_MAX_MEMORY_BYTES,
+  defaultBayBytes = VIEWER_BUDGETS.DEFAULT_BAY_ESTIMATE_BYTES,
+}) {
+  const filtered = [];
+  for (const c of candidates) {
+    if (visibleIds && !visibleIds.has(c.id)) continue;
+    const dx = c.x - cameraPos.x;
+    const dz = c.z - cameraPos.z;
+    const distSq = dx * dx + dz * dz;
+    const bytes = loadedBytesMap?.get(c.id) ?? c.estimatedBytes ?? defaultBayBytes;
+    filtered.push({ id: c.id, distSq, bytes, isSelected: c.id === selectedId });
+  }
+
+  filtered.sort((a, b) => {
+    if (a.isSelected !== b.isSelected) return a.isSelected ? -1 : 1;
+    return a.distSq - b.distSq;
+  });
+
+  const keepIds = new Set();
+  const orderedIds = [];
+  let estimatedTotalBytes = 0;
+
+  for (const entry of filtered) {
+    if (keepIds.size >= maxLoadedBays) break;
+    if (estimatedTotalBytes + entry.bytes > maxMemoryBytes) continue;
+    keepIds.add(entry.id);
+    orderedIds.push(entry.id);
+    estimatedTotalBytes += entry.bytes;
+  }
+
+  return { keepIds, orderedIds, estimatedTotalBytes };
+}
+
+export { disposeObject3D };
 
 const TIER_COLORS = {
   starter: 0x2c7a5b,
@@ -652,21 +740,25 @@ function buildOpenBaySlot(item, place, materials) {
 }
 
 export function createConservatoryViewer({ container, plateLayer, onSelect, onModeChange, onStrollChange, onMoodChange, onZoneChange }) {
-  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdde9e1);
   scene.fog = new THREE.FogExp2(0xdde9e1, 0.0052);
 
   const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.2, 420);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  const budget = getViewerBudget(globalThis, renderer.capabilities?.getMaxAnisotropy?.() ?? 4);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
+
+  const onContextLost = (e) => {
+    e.preventDefault();
+  };
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
   // Prebuild Golden Sun & Mist/Dusk PMREM environments
   const sunEnv = createConservatoryEnvironment(renderer, 'sun');
@@ -680,7 +772,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.35);
   sunLight.position.set(34, 48, 22);
   sunLight.castShadow = true;
-  const shadowSize = isMobile ? 1024 : 2048;
+  const shadowSize = budget.shadowMapSize;
   sunLight.shadow.mapSize.set(shadowSize, shadowSize);
   sunLight.shadow.camera.left = -45;
   sunLight.shadow.camera.right = 45;
@@ -699,6 +791,10 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   const floorTex = createHerringboneFloorTexture();
   const glazingTex = createGlazingTexture();
   const soilTex = createSoilTexture();
+  floorTex.anisotropy = budget.maxAnisotropy;
+  glazingTex.anisotropy = budget.maxAnisotropy;
+  soilTex.anisotropy = budget.maxAnisotropy;
+  const sharedTextures = new Set([floorTex, glazingTex, soilTex, sunEnv.texture, duskEnv.texture]);
 
   const materials = {
     ironMat: new THREE.MeshStandardMaterial({ color: 0x1d2b25, metalness: 0.72, roughness: 0.36 }),
@@ -725,19 +821,28 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     }),
     soilMat: new THREE.MeshStandardMaterial({ map: soilTex, roughness: 0.96, metalness: 0.0 }),
   };
+  const sharedMaterials = new Set(Object.values(materials));
 
   const arch = buildConservatoryShell(scene, materials);
 
-  // Bay state
+  // Bay state & nearest-first streaming memory budget
   const bayRoot = new THREE.Group();
   scene.add(bayRoot);
   const slotGroups = new Map();
+  const builtCatalog = new Map();
   const builtGroups = new Map();
+  const loadedBayBytes = new Map();
+  const loadingBays = new Set();
+  const failedBays = new Set();
   const hitTargets = [];
   const plateNodes = new Map();
   let itemsById = new Map();
   let selectedId = null;
   let liveMap = new Map();
+  let activeVisibleIds = null;
+  let loadGeneration = 0;
+  let disposed = false;
+  let rafId = 0;
 
   // Camera & navigation state
   let mode = 'walk'; // 'walk' | 'orbit' | 'dome' | 'overview'
@@ -875,6 +980,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       onStrollChange?.(false);
       startTransition(walkPos, new THREE.Vector3(place.x, 2.4, place.z));
     }
+    reconcileBayBudget();
   }
 
   function stepWalk(forward, strafe) {
@@ -964,7 +1070,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     orbitRadius = THREE.MathUtils.clamp(orbitRadius + e.deltaY * 0.025, 6.5, 115);
   }, { passive: false });
 
-  window.addEventListener('keydown', (e) => {
+  const onKeyDown = (e) => {
     if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     const k = e.key.toLowerCase();
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
@@ -974,18 +1080,179 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
         onStrollChange?.(false);
       }
     }
-  });
-  window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  };
+  const onKeyUp = (e) => keys.delete(e.key.toLowerCase());
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
 
   function resize() {
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 520;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
     renderer.setSize(w, h, false);
   }
   resize();
   window.addEventListener('resize', resize);
+
+  // Nearest-first streaming bay budget + clean GPU disposal
+  const lastStreamPos = new THREE.Vector3(0, 0, 56);
+  let lastStreamCheckMs = 0;
+
+  function activeFocusPoint() {
+    if (mode === 'walk') return walkPos;
+    return orbitTarget;
+  }
+
+  function evictBay(id) {
+    const wrapper = builtGroups.get(id);
+    if (!wrapper) return;
+    bayRoot.remove(wrapper);
+    disposeObject3D(wrapper, { skipTextures: sharedTextures });
+    builtGroups.delete(id);
+    loadedBayBytes.delete(id);
+    const slot = slotGroups.get(id);
+    if (slot) {
+      slot.userData.wireMat.visible = true;
+      slot.userData.subtleMat.visible = true;
+    }
+  }
+
+  function totalLoadedBytes() {
+    let sum = 0;
+    for (const b of loadedBayBytes.values()) sum += b;
+    return sum;
+  }
+
+  function enforceLoadedBudget() {
+    const focus = activeFocusPoint();
+    let total = totalLoadedBytes();
+    while (builtGroups.size > budget.maxLoadedBays || total > budget.maxMemoryBytes) {
+      let victimId = null;
+      let victimDistSq = -1;
+      for (const id of builtGroups.keys()) {
+        if (id === selectedId && builtGroups.size > 1) continue;
+        const entry = builtCatalog.get(id);
+        const dx = (entry?.place.x ?? 0) - focus.x;
+        const dz = (entry?.place.z ?? 0) - focus.z;
+        const distSq = dx * dx + dz * dz;
+        if (distSq > victimDistSq) {
+          victimDistSq = distSq;
+          victimId = id;
+        }
+      }
+      if (!victimId) break;
+      const freed = loadedBayBytes.get(victimId) ?? 0;
+      evictBay(victimId);
+      total = Math.max(0, total - freed);
+    }
+  }
+
+  function currentBudgetSelection() {
+    const focus = activeFocusPoint();
+    const candidates = [];
+    for (const [id, entry] of builtCatalog.entries()) {
+      if (failedBays.has(id)) continue;
+      candidates.push({
+        id,
+        x: entry.place.x,
+        z: entry.place.z,
+        estimatedBytes: entry.estimatedBytes,
+      });
+    }
+    return selectNearestBaysWithinBudget({
+      candidates,
+      cameraPos: { x: focus.x, z: focus.z },
+      selectedId,
+      visibleIds: activeVisibleIds,
+      loadedBytesMap: loadedBayBytes,
+      maxLoadedBays: budget.maxLoadedBays,
+      maxMemoryBytes: budget.maxMemoryBytes,
+    });
+  }
+
+  async function loadSingleBay(id, gen) {
+    const entry = builtCatalog.get(id);
+    if (!entry || builtGroups.has(id) || loadingBays.has(id) || failedBays.has(id)) return;
+    loadingBays.add(id);
+    try {
+      const model = await loadPartModel(`./${entry.gltfUrl}`, {
+        maxTextureSize: budget.maxTextureSize,
+        maxAnisotropy: budget.maxAnisotropy,
+      });
+      if (disposed || gen !== loadGeneration) {
+        disposeObject3D(model, { skipTextures: sharedTextures });
+        return;
+      }
+      const { keepIds } = currentBudgetSelection();
+      if (!keepIds.has(id)) {
+        disposeObject3D(model, { skipTextures: sharedTextures });
+        return;
+      }
+      const box = new THREE.Box3().setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      model.position.set(-center.x, -box.min.y + 0.04, -center.z);
+      const wrapper = new THREE.Group();
+      wrapper.add(model);
+      wrapper.position.set(entry.place.x, 0, entry.place.z);
+      wrapper.rotation.y = entry.place.facing;
+      wrapper.visible = !activeVisibleIds || activeVisibleIds.has(id);
+      bayRoot.add(wrapper);
+      builtGroups.set(id, wrapper);
+      const measuredBytes = Math.max(
+        estimateObjectMemoryBytes(wrapper),
+        entry.item.part?.total_bytes ?? 0,
+      );
+      loadedBayBytes.set(id, measuredBytes);
+      const slot = slotGroups.get(id);
+      if (slot) {
+        slot.userData.wireMat.visible = false;
+        slot.userData.subtleMat.visible = false;
+      }
+      enforceLoadedBudget();
+    } catch (err) {
+      failedBays.add(id);
+      console.warn(`Skipped botanical bay ${id}: ${err?.message ?? err}`);
+    } finally {
+      loadingBays.delete(id);
+    }
+  }
+
+  function reconcileBayBudget({ awaitLoads = false } = {}) {
+    if (disposed || builtCatalog.size === 0) return Promise.resolve();
+    const { keepIds, orderedIds } = currentBudgetSelection();
+
+    // Evict any loaded bay outside the nearest-first budget window
+    for (const id of [...builtGroups.keys()]) {
+      if (!keepIds.has(id)) {
+        evictBay(id);
+      }
+    }
+    enforceLoadedBudget();
+
+    const toLoad = orderedIds.filter(
+      (id) => !builtGroups.has(id) && !loadingBays.has(id) && !failedBays.has(id),
+    );
+    if (toLoad.length === 0) return Promise.resolve();
+
+    const gen = loadGeneration;
+    const concurrency = budget.isMobile ? 2 : 4;
+    let cursor = 0;
+    const workers = [];
+    for (let w = 0; w < Math.min(concurrency, toLoad.length); w++) {
+      workers.push(
+        (async () => {
+          while (cursor < toLoad.length && !disposed && gen === loadGeneration) {
+            const nextId = toLoad[cursor++];
+            await loadSingleBay(nextId, gen);
+          }
+        })(),
+      );
+    }
+    const batch = Promise.allSettled(workers);
+    return awaitLoads ? batch : Promise.resolve();
+  }
 
   // Brass botanical nameplates projected in screen space
   const projVec = new THREE.Vector3();
@@ -1015,7 +1282,8 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   const moteDummy = new THREE.Object3D();
 
   function animate(now) {
-    requestAnimationFrame(animate);
+    if (disposed) return;
+    rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - prevTime) / 1000);
     prevTime = now;
 
@@ -1092,12 +1360,38 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       onZoneChange?.(zone);
     }
 
+    if (builtCatalog.size > budget.maxLoadedBays && now - lastStreamCheckMs >= 450) {
+      const focus = activeFocusPoint();
+      if (focus.distanceTo(lastStreamPos) >= 3.5) {
+        lastStreamPos.copy(focus);
+        lastStreamCheckMs = now;
+        reconcileBayBudget();
+      }
+    }
+
     updatePlates();
     renderer.render(scene, camera);
   }
-  requestAnimationFrame(animate);
+  rafId = requestAnimationFrame(animate);
+
+  function clearLoadedBaysAndSlots() {
+    loadGeneration += 1;
+    for (const id of [...builtGroups.keys()]) {
+      evictBay(id);
+    }
+    for (const slot of slotGroups.values()) {
+      bayRoot.remove(slot);
+      disposeObject3D(slot, { skipTextures: sharedTextures, skipMaterials: sharedMaterials });
+    }
+    slotGroups.clear();
+    builtCatalog.clear();
+    loadedBayBytes.clear();
+    loadingBays.clear();
+    failedBays.clear();
+  }
 
   async function loadIndex(indexData) {
+    clearLoadedBaysAndSlots();
     itemsById = new Map(indexData.items.map((it) => [it.id, it]));
     hitTargets.length = 0;
     plateLayer?.replaceChildren();
@@ -1129,26 +1423,37 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       }
 
       if (item.built && item.part?.gltfUrl) {
-        try {
-          const model = await loadPartModel(`./${item.part.gltfUrl}`);
-          const box = new THREE.Box3().setFromObject(model);
-          const center = box.getCenter(new THREE.Vector3());
-          model.position.set(-center.x, -box.min.y + 0.04, -center.z);
-          const wrapper = new THREE.Group();
-          wrapper.add(model);
-          wrapper.position.set(place.x, 0, place.z);
-          wrapper.rotation.y = place.facing;
-          bayRoot.add(wrapper);
-          builtGroups.set(item.id, wrapper);
-          // Hide open-slot wireframe arches once real specimen is loaded
-          slot.userData.wireMat.visible = false;
-          slot.userData.subtleMat.visible = false;
-        } catch {
-          // Keep planting curb visible if an asset fails to fetch
-        }
+        const estimatedBytes = Math.max(
+          (item.part.total_bytes ?? 0) * 6,
+          VIEWER_BUDGETS.DEFAULT_BAY_ESTIMATE_BYTES,
+        );
+        builtCatalog.set(item.id, {
+          item,
+          place,
+          gltfUrl: item.part.gltfUrl,
+          estimatedBytes,
+        });
       }
     }
+    await reconcileBayBudget({ awaitLoads: true });
     updateSlotHighlights();
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    cancelAnimationFrame(rafId);
+    window.removeEventListener('resize', resize);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+    renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+    clearLoadedBaysAndSlots();
+    disposeObject3D(arch.shell, { skipTextures: sharedTextures });
+    for (const mat of Object.values(materials)) mat.dispose?.();
+    for (const tex of sharedTextures) tex.dispose?.();
+    sunEnv.dispose?.();
+    duskEnv.dispose?.();
+    renderer.dispose?.();
   }
 
   return {
@@ -1159,6 +1464,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     selectItem(id) {
       selectedId = id;
       updateSlotHighlights();
+      reconcileBayBudget();
     },
     toggleStroll() {
       if (mode !== 'walk') setMode('walk');
@@ -1171,14 +1477,22 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       return mood;
     },
     setVisibleIds(visibleSet) {
+      activeVisibleIds = visibleSet instanceof Set ? visibleSet : null;
       for (const [id, grp] of builtGroups.entries()) {
-        grp.visible = visibleSet.has(id);
+        grp.visible = !activeVisibleIds || activeVisibleIds.has(id);
       }
+      reconcileBayBudget();
     },
     setLiveConstruction(nextLiveMap) {
       liveMap = nextLiveMap;
       updateSlotHighlights();
     },
+    getBudget: () => ({
+      ...budget,
+      loadedBays: builtGroups.size,
+      loadedBytes: totalLoadedBytes(),
+    }),
+    dispose,
     getMode: () => mode,
     getMood: () => mood,
     isStrolling: () => autoStroll,
