@@ -55,6 +55,7 @@
     "parts/index.json",
     "package.json",
     "README.md",
+    "use.txt",
     "CONTRIBUTING.md",
     "SECURITY.md",
     "LICENSE",
