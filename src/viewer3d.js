@@ -1254,15 +1254,18 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     return awaitLoads ? batch : Promise.resolve();
   }
 
-  // Brass botanical nameplates projected in screen space
+  // Brass botanical nameplates projected in screen space (clamped & collision-free)
   const projVec = new THREE.Vector3();
   function updatePlates() {
     if (!plateLayer) return;
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 520;
+    const compact = w < 560;
+    const maxPlates = compact ? 4 : 8;
+    const candidates = [];
     for (const [id, node] of plateNodes.entries()) {
       const place = bayPlacement(id);
-      if (!place) continue;
+      if (!place) { node.style.display = 'none'; continue; }
       projVec.set(place.x, 3.3, place.z);
       const dist = camera.position.distanceTo(projVec);
       projVec.project(camera);
@@ -1271,10 +1274,39 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
         node.style.display = 'none';
         continue;
       }
-      node.style.display = 'flex';
-      const sx = (projVec.x * 0.5 + 0.5) * w;
-      const sy = (-projVec.y * 0.5 + 0.5) * h;
-      node.style.transform = `translate(-50%, -100%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+      const isSelected = id === selectedId;
+      const isBuilt = builtGroups.has(id);
+      candidates.push({
+        id,
+        node,
+        dist,
+        priority: (isSelected ? 0 : isBuilt ? 1 : 2),
+        sx: (projVec.x * 0.5 + 0.5) * w,
+        sy: (-projVec.y * 0.5 + 0.5) * h,
+      });
+    }
+    candidates.sort((a, b) => (a.priority - b.priority) || (a.dist - b.dist));
+    const placed = [];
+    const padX = 8;
+    const padY = 8;
+    for (const c of candidates) {
+      if (placed.length >= maxPlates) {
+        c.node.style.display = 'none';
+        continue;
+      }
+      c.node.style.display = 'flex';
+      const pw = Math.min(c.node.offsetWidth || (compact ? 140 : 180), w - padX * 2);
+      const ph = c.node.offsetHeight || 34;
+      const cx = Math.max(padX + pw / 2, Math.min(w - padX - pw / 2, c.sx));
+      const cy = Math.max(padY + ph, Math.min(h - padY, c.sy));
+      const box = { l: cx - pw / 2 - 4, r: cx + pw / 2 + 4, t: cy - ph - 4, b: cy + 4 };
+      const collides = placed.some((p) => !(box.r < p.l || box.l > p.r || box.b < p.t || box.t > p.b));
+      if (collides) {
+        c.node.style.display = 'none';
+        continue;
+      }
+      placed.push(box);
+      c.node.style.transform = `translate(-50%, -100%) translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
     }
   }
 
