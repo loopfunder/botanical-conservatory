@@ -47,8 +47,23 @@ function collectBundleFiles(slotDir, prefix = '') {
   return out;
 }
 
+function loadDeskCreditsMap(root) {
+  const candidates = [process.env.DESK_CREDITS_PATH, join(root, 'desk/credits.json')].filter(Boolean);
+  for (const p of candidates) {
+    if (!existsSync(p)) continue;
+    try {
+      const doc = JSON.parse(readFileSync(p, 'utf8'));
+      if (doc && typeof doc === 'object' && doc.items && typeof doc.items === 'object') return doc.items;
+    } catch {
+      // ignore unreadable fallback
+    }
+  }
+  return {};
+}
+
 export function buildIndexData(root = ROOT, { local = false } = {}) {
   const project = loadProject(join(root, 'desk/project.json'));
+  const deskCredits = loadDeskCreditsMap(root);
   const itemsDir = join(root, 'desk/items');
   const partsDir = join(root, 'parts');
   const itemFiles = readdirSync(itemsDir).filter((f) => /^b\d{3}\.json$/.test(f)).sort();
@@ -86,8 +101,9 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
         built = true;
         fingerprints.push({ item_id: id, fingerprint: verdict.fingerprint });
 
-        let author = 'contributor';
-        if (!local) {
+        const deskMaker = deskCredits[id]?.maker;
+        let author = deskMaker || 'contributor';
+        if (!deskMaker && !local) {
           const rec = addedCredit(`parts/${id}/part.json`, root);
           const resolved = credit(rec, project.desk_bot_id);
           if (resolved) author = resolved;

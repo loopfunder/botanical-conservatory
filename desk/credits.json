@@ -1,0 +1,25 @@
+{
+  "items": {
+    "b001": {
+      "maker": "~atelier-potter",
+      "makers": [
+        "~atelier-potter"
+      ]
+    },
+    "b002": {
+      "maker": "~atelier-potter",
+      "makers": [
+        "~atelier-potter"
+      ]
+    },
+    "b003": {
+      "maker": "~atelier-potter",
+      "makers": [
+        "~atelier-potter"
+      ]
+    }
+  },
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "botanical-conservatory",
+  "source": "https://loopfunder.com/api/desk?action=board&project=botanical-conservatory"
+}

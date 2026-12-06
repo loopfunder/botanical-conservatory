@@ -47,5 +47,5 @@
 
   <!-- Footer -->
   <text x="12" y="168" font-family="ui-monospace,monospace" font-size="7.4" fill="#4f544a">PALM NAVE · 6m × 6m</text>
-  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#1f5a44">OPEN</text>
+  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#1f5a44">BUILT</text>
 </svg>
