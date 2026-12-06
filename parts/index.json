@@ -4,10 +4,28 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 30,
-    "built": 0,
-    "open": 30
+    "built": 3,
+    "open": 27
   },
-  "credits": [],
+  "credits": [
+    {
+      "handle": "~atelier-potter",
+      "bays": [
+        {
+          "id": "b001",
+          "title": "Victorian Staghorn Fern Alcove"
+        },
+        {
+          "id": "b002",
+          "title": "Giant Bird-of-Paradise Pavilion"
+        },
+        {
+          "id": "b003",
+          "title": "Ancient Japanese Black Pine Bonsai Basin"
+        }
+      ]
+    }
+  ],
   "items": [
     {
       "id": "b001",
@@ -17,8 +35,8 @@
       "tier": "starter",
       "points": 2,
       "family": "fern-alcove",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-potter",
       "arrivedAt": null,
       "bay_center": [
         -7.2,
@@ -44,7 +62,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b001.svg",
+      "preview": "shots/parts/b001.jpg",
       "detail": {
         "summary": "Tiered cast-iron fern stand and weathered mossy limestone plinth displaying cascading Platycerium staghorn fronds mounted on charred cedar slabs with brass misting nozzles.",
         "wing": "Fernery Wing",
@@ -81,8 +99,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b001/part.gltf",
+        "metaUrl": "parts/b001/part.json",
+        "title": "Victorian Staghorn Fern Alcove",
+        "note": "Dressed limestone curb, mossy oak pillar with charred cedar mounts, wrought-iron gothic arch with brass misting pipes, and cascading Platycerium staghorn colonies.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "ebe927ec80e7d4c9f0a317886a2cf01eca1804a756095d3d4da6b2c7f2ac7162",
+        "total_bytes": 1856272
+      },
+      "geometry": {
+        "triangles": 22736,
+        "vertices": 20107,
+        "parts": 8,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 5.02,
+        "surface_area_m2": 181.17,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.6654,
+        "distinct_normals": 2134,
+        "total_bytes": 1856272,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -2.3624002933502197,
+            0,
+            -2.362400531768799
+          ],
+          "max": [
+            2.362400531768799,
+            5.019999980926514,
+            2.620000123977661
+          ],
+          "extent": [
+            4.7248008251190186,
+            5.019999980926514,
+            4.98240065574646
+          ]
+        },
+        "fingerprint_hash": "15bf364a55c1e155cd21d2b27bb9fc3799c9f749b3f64014cfc809b9ecfd3a97"
+      }
     },
     {
       "id": "b002",
@@ -92,8 +152,8 @@
       "tier": "starter",
       "points": 2,
       "family": "tropical-palm",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-potter",
       "arrivedAt": null,
       "bay_center": [
         -7.2,
@@ -119,7 +179,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b002.svg",
+      "preview": "shots/parts/b002.jpg",
       "detail": {
         "summary": "Clumping Strelitzia nicolai paddle-shaped split leaves and dark-blue-and-white crane bracts rising from a fluted octagonal terracotta planter with bronze bracing.",
         "wing": "Palm Nave",
@@ -156,8 +216,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b002/part.gltf",
+        "metaUrl": "parts/b002/part.json",
+        "title": "Giant Bird-of-Paradise Pavilion",
+        "note": "Octagonal honed travertine raised bed and fluted terracotta urn with bronze bracing, clumping Strelitzia nicolai fan leaves, vibrant burnt-orange and cobalt crane blossoms, and Victorian wrought-iron trellis canopy.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "729fc2eea89d5cc54cacf223678a44a681fef0c3db4614f2468e0991d3ded81b",
+        "total_bytes": 1646512
+      },
+      "geometry": {
+        "triangles": 17100,
+        "vertices": 16243,
+        "parts": 8,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 6.21,
+        "surface_area_m2": 193.52,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.5536,
+        "distinct_normals": 1780,
+        "total_bytes": 1646512,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -2.727350950241089,
+            0,
+            -2.4178333282470703
+          ],
+          "max": [
+            2.680832862854004,
+            6.210000038146973,
+            2.858006000518799
+          ],
+          "extent": [
+            5.408183813095093,
+            6.210000038146973,
+            5.275839328765869
+          ]
+        },
+        "fingerprint_hash": "904304866b7d5b52e9a04d6f485bc7bd0c3c227d7f429469d2797a390e2bf867"
+      }
     },
     {
       "id": "b003",
@@ -167,8 +269,8 @@
       "tier": "starter",
       "points": 2,
       "family": "bonsai-basin",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~atelier-potter",
       "arrivedAt": null,
       "bay_center": [
         -8.91,
@@ -194,7 +296,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b003.svg",
+      "preview": "shots/parts/b003.jpg",
       "detail": {
         "summary": "Gnarled Pinus thunbergii windswept trunk with layered needle pads planted in a wide dark stoneware basin atop a carved granite pedestal and raked river-gravel tray.",
         "wing": "Rotunda Alcove",
@@ -231,8 +333,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b003/part.gltf",
+        "metaUrl": "parts/b003/part.json",
+        "title": "Ancient Japanese Black Pine Bonsai Basin",
+        "note": "Weathered granite viewing plinth and dark cedar joinery framing a raked river-gravel tray, stone lantern, glazed deep-indigo stoneware bonsai basin, gnarled Pinus thunbergii trunk with nebari roots, and layered dark-emerald needle pads.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "ddc134054d6dbbcdd716f900ec8536a948a6f610aa981feb7eb5c13afd48b425",
+        "total_bytes": 1838067
+      },
+      "geometry": {
+        "triangles": 15520,
+        "vertices": 15629,
+        "parts": 10,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 3.87,
+        "surface_area_m2": 229.83,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.3526,
+        "distinct_normals": 1953,
+        "total_bytes": 1838067,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -2.510000228881836,
+            0,
+            -2.2699999809265137
+          ],
+          "max": [
+            2.510000228881836,
+            3.8735857009887695,
+            2.549999952316284
+          ],
+          "extent": [
+            5.020000457763672,
+            3.8735857009887695,
+            4.819999933242798
+          ]
+        },
+        "fingerprint_hash": "a292feaa75171572aba11a595029a2c0bc2036f1133e4f0a9c9767152cb34c58"
+      }
     },
     {
       "id": "b004",
