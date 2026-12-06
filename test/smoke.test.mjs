@@ -47,3 +47,60 @@ test('bay-part verifier enforces 6m x 6m x 8.5m envelope and desk/project.json u
   assert.equal(res.stage, 'botanical-bay');
   assert.equal(typeof scoreGltf, 'function');
 });
+
+test('bay-part verifier accepts 3-file bundles with build.py across b001-b003 and rejects oversized build.py or extra files', () => {
+  const project = JSON.parse(readFileSync(join(ROOT, 'desk/project.json'), 'utf8'));
+  assert.equal(project.slots[0].max_files, 3);
+  const kit = JSON.parse(readFileSync(join(ROOT, 'desk/kit.json'), 'utf8'));
+  assert.deepEqual(kit.bundleFiles, ['build.py', 'part.gltf', 'part.json']);
+
+  for (const id of ['b001', 'b002', 'b003']) {
+    const specDoc = JSON.parse(readFileSync(join(ROOT, `desk/items/${id}.json`), 'utf8'));
+    assert.equal(specDoc.spec.limits.max_files, 3);
+    const gltfText = readFileSync(join(ROOT, `parts/${id}/part.gltf`), 'utf8');
+    const jsonText = readFileSync(join(ROOT, `parts/${id}/part.json`), 'utf8');
+    const buildPyPath = join(ROOT, `parts/${id}/build.py`);
+    const buildPyText = existsSync(buildPyPath)
+      ? readFileSync(buildPyPath, 'utf8')
+      : 'import bpy\n\ndef build():\n    pass\n';
+    const okRes = verifyPartBundle({
+      itemId: id,
+      files: [
+        { rel: 'build.py', text: buildPyText },
+        { rel: 'part.gltf', text: gltfText },
+        { rel: 'part.json', text: jsonText },
+      ],
+      spec: specDoc.spec,
+    });
+    assert.equal(okRes.accepted, true, okRes.reason);
+    assert.equal(okRes.stats.file_count, 3);
+  }
+
+  const b001Spec = JSON.parse(readFileSync(join(ROOT, 'desk/items/b001.json'), 'utf8')).spec;
+  const b001Gltf = readFileSync(join(ROOT, 'parts/b001/part.gltf'), 'utf8');
+  const b001Json = readFileSync(join(ROOT, 'parts/b001/part.json'), 'utf8');
+
+  const tooBigPy = verifyPartBundle({
+    itemId: 'b001',
+    files: [
+      { rel: 'build.py', text: 'x'.repeat(65537) },
+      { rel: 'part.gltf', text: b001Gltf },
+      { rel: 'part.json', text: b001Json },
+    ],
+    spec: b001Spec,
+  });
+  assert.equal(tooBigPy.accepted, false);
+  assert.match(tooBigPy.reason, /build\.py.*65536/);
+
+  const badFourth = verifyPartBundle({
+    itemId: 'b001',
+    files: [
+      { rel: 'build.py', text: 'def build(): pass\n' },
+      { rel: 'part.gltf', text: b001Gltf },
+      { rel: 'part.json', text: b001Json },
+      { rel: 'extra.txt', text: 'nope' },
+    ],
+    spec: b001Spec,
+  });
+  assert.equal(badFourth.accepted, false);
+});

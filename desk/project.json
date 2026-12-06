@@ -21,8 +21,8 @@
       "item_id": "{item}",
       "kind": "bundle",
       "max_bytes": 2097152,
-      "max_files": 2,
-      "description": "One Glasshouse botanical specimen bay bundle under parts/b001/ through parts/b030/ containing only part.gltf and part.json (2 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+      "max_files": 3,
+      "description": "One Glasshouse botanical specimen bay bundle under parts/b001/ through parts/b030/ containing build.py, part.gltf, and part.json (<= 3 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
     }
   ],
   "sandbox": {

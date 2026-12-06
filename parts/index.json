@@ -107,8 +107,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "ebe927ec80e7d4c9f0a317886a2cf01eca1804a756095d3d4da6b2c7f2ac7162",
-        "total_bytes": 1856272
+        "bundle_sha256": "098420a16c2682284b19547b80ce967c3e26b042f0edd3ca6c3eeedbb6744c54",
+        "total_bytes": 1890229
       },
       "geometry": {
         "triangles": 22736,
@@ -122,8 +122,8 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.6654,
         "distinct_normals": 2134,
-        "total_bytes": 1856272,
-        "file_count": 2,
+        "total_bytes": 1890229,
+        "file_count": 3,
         "bounds": {
           "min": [
             -2.3624002933502197,
@@ -224,8 +224,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "729fc2eea89d5cc54cacf223678a44a681fef0c3db4614f2468e0991d3ded81b",
-        "total_bytes": 1646512
+        "bundle_sha256": "0cbbe124e316edd0d3b186fec21511d41fc96349642dc6a4afddff72961fdc34",
+        "total_bytes": 1675432
       },
       "geometry": {
         "triangles": 17100,
@@ -239,8 +239,8 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.5536,
         "distinct_normals": 1780,
-        "total_bytes": 1646512,
-        "file_count": 2,
+        "total_bytes": 1675432,
+        "file_count": 3,
         "bounds": {
           "min": [
             -2.727350950241089,
@@ -341,8 +341,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "ddc134054d6dbbcdd716f900ec8536a948a6f610aa981feb7eb5c13afd48b425",
-        "total_bytes": 1838067
+        "bundle_sha256": "22c9e07cc1b42a3d1ef581a35eeb14f01cfad6c50395abf50109d7ab1af6c7ae",
+        "total_bytes": 1861821
       },
       "geometry": {
         "triangles": 15520,
@@ -356,8 +356,8 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.3526,
         "distinct_normals": 1953,
-        "total_bytes": 1838067,
-        "file_count": 2,
+        "total_bytes": 1861821,
+        "file_count": 3,
         "bounds": {
           "min": [
             -2.510000228881836,
