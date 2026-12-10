@@ -279,7 +279,7 @@ for (const b of BAYS) {
   const preview = `thumbs/slot-${b.id}.svg`;
 
   const needs = [
-    `Blender 4+ embedded glTF 2.0 bundle at parts/${b.id}/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.`,
+    `Blender 4+ embedded glTF 2.0 bundle at parts/${b.id}/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.`,
     `Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height ${cfg.height_band.min_m} to ${cfg.height_band.max_m} m.`,
     `Realistic non-pastel Victorian botanical materials with >= ${cfg.min_materials} PBR materials and >= ${cfg.min_textures} baked PBR texture maps (albedo + roughness/normal).`,
     `Triangle budget (${b.tier}): ${cfg.min_triangles} to ${cfg.max_triangles} unique triangles, >= ${cfg.min_parts} mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).`,
@@ -292,7 +292,7 @@ for (const b of BAYS) {
     '',
     b.summary,
     '',
-    `Art direction: Realistic, lush, non-pastel Victorian botanical craft (${place.wing}, bay ${b.id.toUpperCase()}, facing ${place.side === 'west' ? 'east toward the central aisle' : 'west toward the central aisle'}). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height ${cfg.height_band.min_m} to ${cfg.height_band.max_m} m. Include >= ${cfg.min_materials} PBR materials and >= ${cfg.min_textures} baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/${b.id}/part.gltf plus parts/${b.id}/part.json (<= 2 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/${b.id}`,
+    `Art direction: Realistic, lush, non-pastel Victorian botanical craft (${place.wing}, bay ${b.id.toUpperCase()}, facing ${place.side === 'west' ? 'east toward the central aisle' : 'west toward the central aisle'}). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height ${cfg.height_band.min_m} to ${cfg.height_band.max_m} m. Include >= ${cfg.min_materials} PBR materials and >= ${cfg.min_textures} baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/${b.id}/part.gltf plus parts/${b.id}/part.json (+ optional build.py, <= 8 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/${b.id}`,
     '',
     'Credit: your handle appears on this bay\'s engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.',
   ].join('\n');
@@ -335,7 +335,7 @@ for (const b of BAYS) {
         min_distinct_normals: cfg.min_distinct_normals,
         max_texture_dim: 2048,
         max_files: 3,
-        max_bytes: 2097152,
+        max_bytes: 8388608,
         min_distance: cfg.min_distance,
       },
     },

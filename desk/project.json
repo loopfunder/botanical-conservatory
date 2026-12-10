@@ -20,9 +20,9 @@
       "pattern": "^parts/(?<item>b(?:00[1-9]|0[1-2][0-9]|030))/(?<rel>.+)$",
       "item_id": "{item}",
       "kind": "bundle",
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_files": 3,
-      "description": "One Glasshouse botanical specimen bay bundle under parts/b001/ through parts/b030/ containing build.py, part.gltf, and part.json (<= 3 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+      "description": "One Glasshouse botanical specimen bay bundle under parts/b001/ through parts/b030/ containing part.gltf, part.json, and optional build.py (<= 3 UTF-8 files, at most 8 MiB total). Format: docs/FORMAT.md."
     }
   ],
   "sandbox": {

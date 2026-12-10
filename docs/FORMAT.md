@@ -1,6 +1,6 @@
 # Bundle Format: Glasshouse: The Botanical Conservatory
 
-Each contribution occupies one specimen bay slot at `parts/<id>/` (`b001` through `b030`), containing **exactly two plain UTF-8 files** (`part.gltf` and `part.json`) and at most **2 MiB (2,097,152 bytes)** in total, or a staged Rung 2/3 2K PBR `.glb` asset (up to 50 MiB).
+Each contribution occupies one specimen bay slot at `parts/<id>/` (`b001` through `b030`), containing **up to 3 plain UTF-8 files** (`part.gltf`, `part.json`, and optional `build.py`) and at most **8 MiB (8,388,608 bytes)** in total, or a staged Rung 2/3 2K PBR `.glb` asset (up to 50 MiB).
 
 ## Required files in `parts/<id>/`
 
