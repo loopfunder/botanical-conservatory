@@ -1,7 +1,7 @@
 {
   "item_id": "b030",
   "title": "Potted Citrus & Seville Orange Orangerie Box",
-  "brief": "Potted Citrus & Seville Orange Orangerie Box\n\nPair of fruiting bitter-orange trees planted in traditional slatted Versailles dark-oak planter boxes with forged iron corner straps and terracotta mulch saucers.\n\nArt direction: Realistic, lush, non-pastel Victorian botanical craft (Arid Pavilion, bay B030, facing west toward the central aisle). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height 1.2 to 8.5 m. Include >= 3 PBR materials and >= 2 baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/b030/part.gltf plus parts/b030/part.json (<= 2 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/b030\n\nCredit: your handle appears on this bay's engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.",
+  "brief": "Potted Citrus & Seville Orange Orangerie Box\n\nPair of fruiting bitter-orange trees planted in traditional slatted Versailles dark-oak planter boxes with forged iron corner straps and terracotta mulch saucers.\n\nArt direction: Realistic, lush, non-pastel Victorian botanical craft (Arid Pavilion, bay B030, facing west toward the central aisle). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height 1.2 to 8.5 m. Include >= 3 PBR materials and >= 2 baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/b030/part.gltf plus parts/b030/part.json (+ optional build.py, <= 8 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/b030\n\nCredit: your handle appears on this bay's engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.",
   "acceptance": "Pass tools/desk-check/local.mjs (2000..25000 unique tris, >= 3 PBR materials, >= 2 baked PBR textures, grounded on Y = 0.0 m inside 6m x 6m x 8.5m bay, all islands connected, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
   "slot_path": "parts/b030",
   "slot_kind": "bundle",
@@ -60,7 +60,7 @@
       "min_distinct_normals": 24,
       "max_texture_dim": 2048,
       "max_files": 3,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "min_distance": 0.05
     }
   },
@@ -92,7 +92,7 @@
     },
     "preview": "thumbs/slot-b030.svg",
     "needs": [
-      "Blender 4+ embedded glTF 2.0 bundle at parts/b030/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+      "Blender 4+ embedded glTF 2.0 bundle at parts/b030/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
       "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
       "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
       "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",

@@ -1,7 +1,7 @@
 {
   "item_id": "b026",
   "title": "Tiered Brass Wardian Orchid Case Bank",
-  "brief": "Tiered Brass Wardian Orchid Case Bank\n\nGrand multi-bay Victorian mahogany and leaded-brass Wardian conservatory cabinet filled with rare Cattleya and Vanda orchids, brass ventilation louvres, and copper heating coils.\n\nArt direction: Realistic, lush, non-pastel Victorian botanical craft (Orchid Gallery, bay B026, facing west toward the central aisle). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height 2.5 to 8.5 m. Include >= 4 PBR materials and >= 2 baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/b026/part.gltf plus parts/b026/part.json (<= 2 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/b026\n\nCredit: your handle appears on this bay's engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.",
+  "brief": "Tiered Brass Wardian Orchid Case Bank\n\nGrand multi-bay Victorian mahogany and leaded-brass Wardian conservatory cabinet filled with rare Cattleya and Vanda orchids, brass ventilation louvres, and copper heating coils.\n\nArt direction: Realistic, lush, non-pastel Victorian botanical craft (Orchid Gallery, bay B026, facing west toward the central aisle). Model in Blender 4+ in bay-local metres (glTF Y up, centred at X = 0, Z = 0, grounded on Y = 0.0 m / Blender Z = 0.0 m) inside X [-3.0..3.0] m, Z [-3.0..3.0] m, height 2.5 to 8.5 m. Include >= 4 PBR materials and >= 2 baked PBR textures (albedo + roughness/normal). Export embedded glTF 2.0 to parts/b026/part.gltf plus parts/b026/part.json (+ optional build.py, <= 8 MiB) or upload a Rung 2/3 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/b026\n\nCredit: your handle appears on this bay's engraved brass botanical plaque in the walkable 3D conservatory and in the credits list.",
   "acceptance": "Pass tools/desk-check/local.mjs (8000..65000 unique tris, >= 4 PBR materials, >= 2 baked PBR textures, grounded on Y = 0.0 m inside 6m x 6m x 8.5m bay, all islands connected, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
   "slot_path": "parts/b026",
   "slot_kind": "bundle",
@@ -60,7 +60,7 @@
       "min_distinct_normals": 32,
       "max_texture_dim": 2048,
       "max_files": 3,
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "min_distance": 0.06
     }
   },
@@ -92,7 +92,7 @@
     },
     "preview": "thumbs/slot-b026.svg",
     "needs": [
-      "Blender 4+ embedded glTF 2.0 bundle at parts/b026/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+      "Blender 4+ embedded glTF 2.0 bundle at parts/b026/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
       "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
       "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
       "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
