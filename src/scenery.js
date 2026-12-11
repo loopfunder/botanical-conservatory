@@ -113,5 +113,95 @@ export function buildScenery() {
       place(green[i % 4], x, y, z, 8, 10, 8, i, 0, leaf);
     }
   }
+
+  // Intertwined rose canes arch over the visitor without entering a planting bay.
+  const rose = surface(0xdc4360, 0, 0.56);
+  const porcelain = luminous(0xffedd2);
+  const brass = surface(0xbb8640, 0.53, 0.37);
+  const head = new THREE.TorusGeometry(1, 0.012, 6, 40, Math.PI);
+  const glow = spill(0xffc562, 0.68);
+  const pane = new THREE.PlaneGeometry();
+  frame.name = 'rose trellis';
+  for (const sign of [-1, 1]) {
+    for (const side of [-1, 1]) {
+      for (const offset of [0, 0.17])
+        place(brass, side * (3.02 + offset), 0.013, sign * 39.5, 0.042, 0.022, 47);
+      for (let k = 0; k < 47; k++)
+        place(frame, side * 3.105, 0.015, sign * (16.5 + k), 0.12, 0.022, 0.12, Math.PI / 4);
+    }
+    for (let i = 0; i < 5; i++) {
+      const z = sign * (18 + 9 * i);
+      for (const side of [-1, 1]) {
+        place(frame, side * 3.68, 1.59, z, 0.095, 3.18, 0.095);
+        place(brass, side * 3.68, 3.17, z, 0.23, 0.31, 0.23);
+        place(frame, 0, 3.17, z, 3.68 + side * 0.09, 2.54 + side * 0.09, 2, 0, 0, head);
+        place(brass, side * 3.4, 3.14, z, 0.55, 0.06, 0.06);
+        place(brass, side * 3.16, 2.85, z, 0.046, 0.59, 0.046);
+        place(porcelain, side * 3.16, 2.49, z, 0.31, 0.52, 0.31, 0, 0, leaf);
+        place(glow, side * 3.16, 2.49, z + sign * 0.17, 1.52, 1.52, 1, 0, 0, pane);
+      }
+      for (let j = 0; j <= 96; j++) {
+        const a = (j * Math.PI) / 96,
+          twist = j * 1.8 + i;
+        const x = 3.68 * Math.cos(a),
+          y = 3.17 + 2.54 * Math.sin(a);
+        place(
+          green[(i + j) % 4],
+          x,
+          y + 0.15 * Math.sin(twist),
+          z + 0.12 * Math.cos(twist),
+          0.21,
+          0.55,
+          0.1,
+          twist * 0.42,
+          a + Math.sin(twist),
+          leaf,
+        );
+        if (j % 4 === 0) {
+          for (let k = 0; k < 5; k++) {
+            const b = k * Math.PI * 0.4;
+            place(
+              j % 12 ? rose : porcelain,
+              x + 0.1 * Math.cos(b),
+              y + 0.106 * Math.sin(b),
+              z + sign * 0.16,
+              0.176,
+              0.15,
+              0.145,
+              b,
+              a,
+              leaf,
+            );
+          }
+          place(petals[1], x, y, z + sign * 0.235, 0.095, 0.095, 0.095, 0, 0, leaf);
+        }
+      }
+    }
+  }
   return finish();
+}
+
+// Soft falloff cards are instanced along with the fixtures. No full-frame postprocessing.
+function spill(color, opacity) {
+  const mat = new THREE.MeshBasicMaterial({
+    color,
+    transparent: true,
+    opacity,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  if (typeof document === 'undefined') return mat;
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const ctx = c.getContext('2d');
+  const falloff = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+  falloff.addColorStop(0, 'white');
+  falloff.addColorStop(0.18, 'rgba(255,255,255,.58)');
+  falloff.addColorStop(0.5, 'rgba(255,255,255,.18)');
+  falloff.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = falloff;
+  ctx.fillRect(0, 0, 96, 96);
+  mat.map = new THREE.CanvasTexture(c);
+  return mat;
 }

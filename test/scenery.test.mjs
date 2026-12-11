@@ -23,3 +23,12 @@ test('the planting borders extend to both ends of the nave', async () => {
   });
   assert.ok(draws > 0 && draws <= 18, 'bounded scenery draw calls');
 });
+
+test('the rose trellis is batched and has finite bounds', async () => {
+  const { buildScenery } = await import('../src/scenery.js');
+  const scene = buildScenery(5);
+  const batch = scene.children.find((child) => child.material?.name === 'rose trellis');
+  assert.ok(batch?.isInstancedMesh && batch.count > 6);
+  const box = new T.Box3().setFromObject(batch);
+  assert.ok(!box.isEmpty() && Number.isFinite(box.min.x + box.max.y + box.min.z));
+});
