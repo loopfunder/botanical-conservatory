@@ -2,6 +2,7 @@
 // Features arched wrought-iron nave ribs, translucent glazed skylight vaults, central Octagonal Palm
 // Rotunda dome with reflecting fountain, herringbone limestone promenade, 30 symmetrical 6m x 6m
 // botanical specimen bays, Golden Sun / Mist & Dusk atmospheres, and WASD + Auto-Stroll walking.
+import { buildScenery } from './scenery.js';
 import * as THREE from '../vendor/three.mjs';
 import {
   detectTextureBudget,
@@ -347,6 +348,7 @@ function buildConservatoryShell(scene, materials) {
   const { ironMat, stoneMat, darkStoneMat, floorMat, glassMat, waterMat, brassMat, lampGlassMat } = materials;
   const shell = new THREE.Group();
   shell.name = 'victorian-conservatory-shell';
+  shell.add(buildScenery());
 
   const halfW = CONSERVATORY.naveHalfWidth;
   const wallH = CONSERVATORY.naveWallHeight;
@@ -741,8 +743,8 @@ function buildOpenBaySlot(item, place, materials) {
 
 export function createConservatoryViewer({ container, plateLayer, onSelect, onModeChange, onStrollChange, onMoodChange, onZoneChange }) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdde9e1);
-  scene.fog = new THREE.FogExp2(0xdde9e1, 0.0052);
+  scene.background = new THREE.Color(0xd5ebdf);
+  scene.fog = new THREE.FogExp2(0xd5ebdf, 0.0052);
 
   const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.2, 420);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -752,7 +754,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   container.appendChild(renderer.domElement);
 
   const onContextLost = (e) => {
@@ -875,8 +877,8 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   function applyMood(nextMood) {
     mood = nextMood === 'dusk' ? 'dusk' : 'sun';
     const isSun = mood === 'sun';
-    scene.background.setHex(isSun ? 0xdde9e1 : 0x111a22);
-    scene.fog.color.setHex(isSun ? 0xdde9e1 : 0x111a22);
+    scene.background.setHex(isSun ? 0xd5ebdf : 0x111a22);
+    scene.fog.color.setHex(isSun ? 0xd5ebdf : 0x111a22);
     scene.fog.density = isSun ? 0.0046 : 0.0085;
     scene.environment = isSun ? sunEnv.texture : duskEnv.texture;
 
@@ -1270,7 +1272,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       const dist = camera.position.distanceTo(projVec);
       projVec.project(camera);
       const visible = projVec.z > -1 && projVec.z < 1 && dist < 34 && Math.abs(projVec.x) < 0.98 && Math.abs(projVec.y) < 0.96;
-      if (!visible) {
+      if (!visible || (!builtGroups.has(id) && id !== selectedId && dist > 9)) {
         node.style.display = 'none';
         continue;
       }
