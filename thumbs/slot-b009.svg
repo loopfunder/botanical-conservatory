@@ -29,7 +29,7 @@
   </g>
 
   <!-- Botanical specimen silhouette -->
-  
+
       <path d="M84,142 L96,126 L112,132 L128,122 L146,130 L156,142 Z" fill="#e1efe7" stroke="#1f5a44" stroke-width="1.15"/>
       <path d="M116,128 V82 A4,4 0 0 1 124,82 V128" fill="#1f5a44" fill-opacity="0.22" stroke="#1f5a44" stroke-width="1.2"/>
       <path d="M116,104 H107 V92 A3,3 0 0 1 113,92 V100" fill="none" stroke="#1f5a44" stroke-width="1.2"/>
@@ -45,5 +45,5 @@
 
   <!-- Footer -->
   <text x="12" y="168" font-family="ui-monospace,monospace" font-size="7.4" fill="#4f544a">ARID PAVILION · 6m × 6m</text>
-  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#1f5a44">OPEN</text>
+  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#1f5a44">BUILT</text>
 </svg>

@@ -133,7 +133,7 @@ function renderSvg(item, built = false) {
   </g>
 
   <!-- Botanical specimen silhouette -->
-  ${motif}
+${motif}
 
   <!-- Cast-iron planting curb & datum floor -->
   <rect x="66" y="${baseY - 4}" width="108" height="4" fill="${pal.stroke}" fill-opacity="0.7"/>

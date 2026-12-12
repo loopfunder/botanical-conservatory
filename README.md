@@ -8,6 +8,10 @@ A walkable Victorian iron-and-glass botanical conservatory built bay by bay in B
 - **Quality floor:** [docs/QUALITY.md](./docs/QUALITY.md)
 - **Contributing guide:** [CONTRIBUTING.md](./CONTRIBUTING.md)
 
+[**How a plant fills a room**](docs/CRAFT.md) pairs three planting studies with their original models.
+
+[**The lotus court**](docs/SCENE.md) · 6 models in one scene, with maker credits and original files.
+
 ## Structure
 
 Thirty symmetrical `6 m × 6 m` specimen bays (`b001` through `b030`, height `≤ 8.5 m`) line the central herringbone travertine promenade and ring the soaring Octagonal Palm Rotunda across five wings:

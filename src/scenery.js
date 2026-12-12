@@ -34,6 +34,34 @@ function atelier() {
   return { root, place, finish, surface, luminous };
 }
 
+// Shared irregular lobes break the silhouette of the distant canopy. Keep them
+// instanced independently of the visitor's route through the glasshouse.
+function crownGeometry() {
+  const base = new THREE.SphereGeometry(0.5, 5, 3);
+  const positions = [], indices = [];
+  const source = base.getAttribute('position');
+  for (let i = 0; i < 7; i++) {
+    const offset = positions.length / 3;
+    const a = i * 2.4;
+    const reach = i === 0 ? 0 : 0.35;
+    const r = i === 0 ? 0.94 : 0.52 + 0.11 * Math.sin(a);
+    for (let k = 0; k < source.count; k++) {
+      positions.push(
+        source.getX(k) * r + reach * Math.cos(a),
+        source.getY(k) * r * 0.85 + Math.sin(a * 2.3) * 0.19,
+        source.getZ(k) * r + reach * Math.sin(a),
+      );
+    }
+    for (const index of base.index.array) indices.push(offset + index);
+  }
+  base.dispose();
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 export function buildScenery() {
   const { place, finish, surface, luminous } = atelier();
   // Narrow fern borders and baskets occupy only the aisle edge. The 6 m bays stay open.
@@ -75,14 +103,33 @@ export function buildScenery() {
           leaf,
         );
   }
+  const crown = crownGeometry();
+  const timber = new THREE.CylinderGeometry(0.24, 0.5, 1, 6);
+  const canopy = [surface(0x628369, 0, 0.92, true), surface(0x8da06d, 0, 0.92, true)];
+  const bark = surface(0x665649, 0.02, 0.92);
+  const lawn = surface(0x658169, 0.01, 0.95);
+  const path = surface(0xc5b798, 0.01, 0.92);
+  place(lawn, 0, -0.48, 0, 62, 0.36, 151);
+  place(path, 0, -0.22, 0, 31, 0.32, 135);
+  place(path, 0, -0.19, 0, 8, 0.32, 151);
+
+  // Iron mullions follow the glazed drum between the two open naves.
   for (const side of [-1, 1]) {
+    const step = Math.PI * 0.75 / 24;
+    for (let i = 0; i < 24; i++) {
+      const a = (i - 12) * step, b = a + step / 2;
+      place(frame, side * 16.6 * Math.cos(a), 5.7, 16.6 * Math.sin(a), 0.052, 11.4, 0.07, -a * side);
+      for (const y of [0.5, 4.6, 8.8]) {
+        place(frame, side * 16.58 * Math.cos(b), y, 16.58 * Math.sin(b), 0.09, 0.1, 1.64, -b * side);
+      }
+    }
     for (const sign of [-1, 1]) {
       place(frame, side * 3.91, 0.16, sign * 39.4, 0.48, 0.32, 47.8);
       for (let i = 0; i < 72; i++) {
         const z = sign * (16 + i * 0.66);
         plume(side * 3.9, 0.25, z, 0.48 + 0.28 * Math.sin(i * 8) ** 2, i);
         if (i % 9 === 1) {
-          const y = 5.55 + Math.sin(i * 4),
+          const y = 8.76 + Math.sin(i * 4) * 0.38,
             x = side * 3.75;
           place(frame, x, (y + 13.9) / 2, z, 0.022, 13.9 - y, 0.022);
           place(terracotta, x, y, z, 1.07, 0.52, 1.07, 0, 0, pot);
@@ -105,12 +152,23 @@ export function buildScenery() {
         }
       }
     }
-    // Distant crowns break up the white beyond the panes without occupying contributor slots.
-    for (let i = 0; i < 75; i++) {
-      const z = i * 2 - 74,
-        x = side * (22 + 5 * Math.cos(i * 4.3)),
-        y = 6 + 3 * Math.sin(i * 8.8);
-      place(green[i % 4], x, y, z, 8, 10, 8, i, 0, leaf);
+    // Layered crowns on trunks, set back from the glazing and all contributor slots.
+    for (let i = 0; i < 39; i++) {
+      const z = i * 3.7 - 70.3;
+      const x = side * (23.3 + 2.5 * Math.cos(i * 4.3));
+      const y = 4.5 + 1.55 * Math.sin(i * 8.8);
+      place(bark, x, y / 2 - 0.24, z, 0.44, y + 0.28, 0.44, 0, 0, timber);
+      place(canopy[0], x, 0.08, z, 2.4, 1.2, 2.4, i, 0, crown);
+      for (let k = 0; k < 7; k++) {
+        const a = i * 4 + k * 2.4;
+        const reach = 2.1 * Math.sin(k / 2 + 0.35);
+        const size = 3.24 + Math.cos(1.6 * a) * 0.52;
+        const h = y + k * 0.45;
+        const dx = reach * Math.cos(a), dz = reach * Math.sin(a);
+        place(bark, x + dx / 2, (h + y * 0.48) / 2, z + dz / 2, 0.19,
+          Math.hypot(h - y * 0.48, reach), 0.19, -a, -Math.atan2(reach, h - y * 0.48), timber);
+        place(canopy[k > 3 ? 1 : 0], x + dx, h, z + dz, size, size * 0.92, size, a, Math.sin(a), crown);
+      }
     }
   }
 
@@ -130,7 +188,7 @@ export function buildScenery() {
         place(frame, side * 3.105, 0.015, sign * (16.5 + k), 0.12, 0.022, 0.12, Math.PI / 4);
     }
     for (let i = 0; i < 5; i++) {
-      const z = sign * (18 + 9 * i);
+      const z = sign * (23.3 + 7.6 * i);
       for (const side of [-1, 1]) {
         place(frame, side * 3.68, 1.59, z, 0.095, 3.18, 0.095);
         place(brass, side * 3.68, 3.17, z, 0.23, 0.31, 0.23);

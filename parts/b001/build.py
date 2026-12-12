@@ -60,7 +60,7 @@ def _srgb_to_linear_approx(c):
 
 
 def _make_pbr_material(name, base_rgb, rough, metal, seed, pattern="grain", coat=0.0, coat_rough=0.2):
-    size = TEX_SIZE
+    size = 208 if pattern in ("ashlar","grain","iron") else TEX_SIZE
     n_pix = size * size
     alb = [1.0] * (n_pix * 4)
     orm = [1.0] * (n_pix * 4)
@@ -87,7 +87,7 @@ def _make_pbr_material(name, base_rgb, rough, metal, seed, pattern="grain", coat
                 seam_y = abs((v * 6.0) - round(v * 6.0))
                 u_shift = (u * 3.0 + (0.5 if course % 2 else 0.0))
                 seam_x = abs(u_shift - round(u_shift))
-                mortar = 1.0 if (seam_y < 0.04 or seam_x < 0.03) else 0.0
+                mortar = .437 if (seam_y < 0.024 or seam_x < 0.017) else 0.0
                 h = (0.6 * f1 + 0.4 * f2) * (1.0 - 0.65 * mortar)
                 shade = 0.85 + 0.30 * h - 0.25 * mortar
                 r_var = _clamp(rough + 0.08 * (f2 - 0.5) + 0.08 * mortar)
@@ -103,7 +103,7 @@ def _make_pbr_material(name, base_rgb, rough, metal, seed, pattern="grain", coat
                 vein = math.exp(-abs((u - 0.5) * 14.0)) * 0.45
                 ribs = 0.5 + 0.5 * math.sin((v * 18.0 + abs(u - 0.5) * 10.0))
                 h = 0.5 * f1 + 0.3 * ribs + vein
-                shade = 0.82 + 0.36 * f1 + 0.12 * vein
+                shade=.707+.443*f1+.659*vein+.09*ribs
                 r_var = _clamp(rough + 0.08 * (f2 - 0.5) - 0.08 * vein)
                 m_var = metal
             elif pattern == "brass":
@@ -186,7 +186,7 @@ def _make_pbr_material(name, base_rgb, rough, metal, seed, pattern="grain", coat
     tex_nrm = nt.nodes.new("ShaderNodeTexImage")
     tex_nrm.image = _pack_img("normal", nrm, False)
     nrm_node = nt.nodes.new("ShaderNodeNormalMap")
-    nrm_node.inputs["Strength"].default_value = 0.85
+    nrm_node.inputs["Strength"].default_value = .315 if pattern in ("bark","grain","wood") else .119
     nt.links.new(tex_nrm.outputs["Color"], nrm_node.inputs["Color"])
     nt.links.new(nrm_node.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
@@ -209,6 +209,8 @@ def _apply_box_uv(bm, scale=0.45):
 
 def _finalize_object(name, bm, mat, uv_scale=0.45):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if name in ('Humus_Moss_Bed','Mossy_River_Boulders','Cedar_Oak_Mounting_Pillar'):
+        for f in bm.faces:f.smooth=True
     _apply_box_uv(bm, uv_scale)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
@@ -332,6 +334,243 @@ def _add_thick_ribbon(bm, spine_pts, half_widths, thickness=0.018):
     bm.faces.new((top_l[-1], top_r[-1], bot_r[-1], bot_l[-1]))
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def seed(i, j=0):
+    n = (i*198491317 ^ j*6542989 ^ 0x85157af5) & 0xffffffff
+    n = ((n ^ (n >> 16))*0x7feb352d) & 0xffffffff
+    n = ((n ^ (n >> 15))*0x846ca68b) & 0xffffffff
+    return ((n ^ (n >> 16)) & 65535)/65535
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def oval(m, c, radii, n=12, k=6, rot=None):
+    x,y,z = radii
+    c = V(c)
+    u,v,w = (rot@X,rot@Y,rot@Z) if rot else (X,Y,Z)
+    dirs = [u*(x*cos(TAU*j/n))+v*(y*sin(TAU*j/n)) for j in range(n)]
+    rows = []
+    for i in range(k):
+        a = pi*((i+.5)/k-.5)
+        rows.append([c+w*(z*sin(a))+d*cos(a) for d in dirs])
+    loft(m,rows)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+def weave(m,rows,uv,reverse=False):
+    # Parametric doubly curved surfaces for petals and leaflets.
+    pts = [p for row in rows for p in row]
+    st = [q for row in uv for q in row]
+    n = len(rows[0])
+    faces = []
+    for i in range(len(rows)-1):
+        for j in range(n-1):
+            k = i*n+j
+            f = (k,k+n,k+n+1,k+1)
+            faces.append(f[::-1] if reverse else f)
+    emit(m,pts,faces,[[st[k] for k in f] for f in faces],True)
+
+
+def place(name,at,angle=0,scale=1):
+    p = bpy.data.objects.get(name)
+    p.location = at
+    p.rotation_euler = (0,0,angle)
+    p.scale = (scale,scale,scale)
+
+
+def linked(name,grouping):
+    x = bpy.data.objects.get(name)
+    for i,(p,a,s) in enumerate(grouping):
+        if i==0:
+            key = name
+        else:
+            key = name+' '+str(i+1)
+            copy = bpy.data.objects.new(key,x.data)
+            bpy.context.scene.collection.objects.link(copy)
+        place(key,p,a,s)
+
+
+def lettering(x,y,word,size,spacing=1):
+    # Five-column engraved lettering. Origin at centre, +Y upward.
+    alphabet = {'0':(14,17,19,21,25,17,14),'1':(4,12,4,4,4,4,14),
+                '2':(14,17,1,2,4,8,31),'3':(30,1,1,14,1,1,30),
+                '4':(2,6,10,18,31,2,2),'5':(31,16,16,30,1,1,30),
+                '6':(14,16,16,30,17,17,14),'7':(31,1,2,4,4,8,8),
+                '8':(14,17,17,14,17,17,14),'9':(14,17,17,15,1,1,14),
+                'A':(14,17,17,31,17,17,17),'B':(30,17,17,30,17,17,30),
+                'C':(15,16,16,16,16,16,15),'D':(30,17,17,17,17,17,30),
+                'E':(31,16,16,30,16,16,31),'F':(31,16,16,30,16,16,16),
+                'G':(15,16,16,23,17,17,15),'H':(17,17,17,31,17,17,17),
+                'I':(31,4,4,4,4,4,31),'J':(7,2,2,2,2,18,12),
+                'K':(17,18,20,24,20,18,17),'L':(16,16,16,16,16,16,31),
+                'M':(17,27,21,21,17,17,17),'N':(17,17,25,21,19,17,17),
+                'O':(14,17,17,17,17,17,14),'P':(30,17,17,30,16,16,16),
+                'Q':(14,17,17,17,21,18,13),'R':(30,17,17,30,20,18,17),
+                'S':(15,16,16,14,1,1,30),'T':(31,4,4,4,4,4,4),
+                'U':(17,17,17,17,17,17,14),'V':(17,17,17,17,17,10,4),
+                'W':(17,17,17,21,21,21,10),'X':(17,17,10,4,10,17,17),
+                'Y':(17,17,10,4,4,4,4),'Z':(31,1,2,4,8,16,31),
+                '.':(0,0,0,0,0,0,4),' ':(0,0,0,0,0,0,0)}
+    i=floor(x/size+((5+spacing)*len(word)-spacing)*.5)
+    j=floor(3.5-y/size)
+    if not (0<=i<(5+spacing)*len(word) and 0<=j<7):
+        return False
+    k=i%(5+spacing)
+    return k<5 and (alphabet[word[i//(5+spacing)]][j] & (16>>k))
+
+
+def nameplate(m,centre,sx,sy,angle,words):
+    # The dark inlay has a physical edge and remains legible at inspection
+    # distance even on a renderer without texture filtering.
+    basis=Matrix.Rotation(angle,3,'X')
+    p=V(centre)
+    size=min(.884*sx/(len(words)*6),sy*.064)
+    for j in range(-3,4):
+        n=len(words)*6
+        start=None
+        for i in range(-n,n+2,2):
+            active=lettering(i*.5+.25,j,words,1.)
+            if start is None and active:
+                start=i
+            if start is not None and not active:
+                w=.5*(i-start)
+                loc=p+basis@V((.25*(start+i)*size,j*size,-.0008))
+                box(m,loc,(w*size,size*.998,.004),0,basis)
+                start=None
+
+
+
 def build():
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
@@ -345,11 +584,11 @@ def build():
     # Materials matching b001 PBR palette
     m_brass = _make_pbr_material("Aged_Brass", (0.301, 0.169, 0.036), 0.29, 0.90, 101, "brass", coat=0.25, coat_rough=0.18)
     m_cedar = _make_pbr_material("Charred_Cedar_Bark", (0.024, 0.017, 0.008), 0.91, 0.01, 102, "bark")
-    m_moss = _make_pbr_material("Humus_Moss_Bed", (0.016, 0.039, 0.006), 0.94, 0.00, 103, "grain")
+    m_moss = _make_pbr_material("Humus_Moss_Bed", (.022,.049,.011), 0.94, 0.00, 103, "grain")
     m_lime = _make_pbr_material("Limestone_Ashlar", (0.188, 0.161, 0.112), 0.83, 0.02, 104, "ashlar")
     m_gran = _make_pbr_material("Granite_Weathered", (0.064, 0.064, 0.057), 0.81, 0.03, 105, "grain")
-    m_frond = _make_pbr_material("Staghorn_Frond", (0.028, 0.094, 0.013), 0.82, 0.00, 106, "frond")
-    m_shield = _make_pbr_material("Shield_Frond", (0.066, 0.087, 0.016), 0.84, 0.00, 107, "frond")
+    m_frond = _make_pbr_material("Staghorn_Frond", (.021,.117,.038), 0.82, 0.00, 106, "frond")
+    m_shield = _make_pbr_material("Shield_Frond", (.162,.139,.047), 0.84, 0.00, 107, "frond")
     m_iron = _make_pbr_material("Wrought_Iron", (0.014, 0.022, 0.018), 0.37, 0.85, 108, "iron")
 
     # 1. Limestone_Planting_Curb (Blender Z = 0.0 .. 0.615, Y_front = -2.62 -> glTF Z = +2.62)
@@ -448,8 +687,8 @@ def build():
     trunk_paths = [
         (
             [Vector((0.0, 0.0, 0.19)), Vector((0.05, 0.08, 0.95)), Vector((-0.08, 0.14, 1.85)),
-             Vector((0.06, 0.04, 2.75)), Vector((-0.04, 0.02, 3.45)), Vector((0.0, 0.0, 3.72))],
-            [0.36, 0.30, 0.26, 0.21, 0.14, 0.05],
+             Vector((0.06, 0.04, 2.75)), Vector((-0.04, 0.02, 3.45)), Vector((.018,0,3.525))],
+            [0.36, 0.30, 0.26, 0.21, 0.147, .142],
         ),
         (
             [Vector((0.08, 0.04, 0.35)), Vector((0.32, 0.18, 1.15)), Vector((0.52, 0.24, 1.95)),
@@ -487,85 +726,11 @@ def build():
     colonies = [
         (Vector((0.04, -0.44, 2.08)), Vector((0.0, -1.0, 0.0)), 1.05),
         (Vector((-0.56, -0.34, 2.68)), Vector((-0.78, -0.62, 0.0)), 0.95),
-        (Vector((0.54, 0.22, 2.48)), Vector((0.82, 0.57, 0.0)), 0.95),
+        (Vector((0.54, 0.22, 2.48)), Vector((.975,.214,0)), 0.95),
         (Vector((-0.22, 0.46, 2.98)), Vector((-0.35, 0.94, 0.0)), 0.85),
         (Vector((-0.78, -0.22, 3.12)), Vector((-0.90, -0.42, 0.1)), 0.82),
         (Vector((0.28, -0.36, 1.32)), Vector((0.55, -0.83, 0.0)), 0.85),
     ]
-
-    # 5. Staghorn_Shield_Fronds (cupped layered shield domes clasping cedar mounts)
-    bm = bmesh.new()
-    for ci, (cpos, cdir, cscale) in enumerate(colonies):
-        d_xy = Vector((cdir.x, cdir.y, 0.0)).normalized()
-        side = Vector((-d_xy.y, d_xy.x, 0.0))
-        for layer in range(3):
-            ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
-            off = side * ((layer - 1) * 0.11 * cscale) + Vector((0.0, 0.0, 0.08 * (layer % 2)))
-            center = cpos - d_xy * 0.06 + off
-            for v in ret["verts"]:
-                # Cupped shield shape flattened along d_xy (right-handed basis: d_xy, side, +Z)
-                lx = v.co.x * 0.14 * cscale
-                ly = v.co.y * 0.24 * cscale
-                lz = v.co.z * 0.28 * cscale
-                if v.co.z > 0.2:
-                    ly *= 1.12
-                p = d_xy * lx + side * ly + Vector((0.0, 0.0, lz))
-                v.co = center + p
-    _finalize_object("Staghorn_Shield_Fronds", bm, m_shield, 0.9)
-
-    # 6. Staghorn_Fertile_Fronds (cascading antler-forked Platycerium fronds, 0 floating!)
-    bm = bmesh.new()
-    for ci, (cpos, cdir, cscale) in enumerate(colonies):
-        d_xy = Vector((cdir.x, cdir.y, 0.0)).normalized()
-        side = Vector((-d_xy.y, d_xy.x, 0.0))
-        n_fronds = 7
-        for fi in range(n_fronds):
-            ang_spread = (fi - (n_fronds - 1) * 0.5) * 0.34
-            f_dir = (d_xy * math.cos(ang_spread) + side * math.sin(ang_spread)).normalized()
-            f_len = (0.85 + 0.32 * ((fi + ci) % 3) * 0.5) * cscale
-            arch_z = 0.22 + 0.12 * ((fi % 2) - 0.5)
-            droop_z = -0.78 - 0.22 * (fi % 3) * 0.5
-            root_pt = cpos - d_xy * 0.08 + Vector((0.0, 0.0, 0.05 * ((fi % 3) - 1)))
-            # Main frond blade to fork split
-            spine = []
-            hws = []
-            for st in range(7):
-                t = st / 6.0
-                horiz = f_len * 0.62 * t
-                vert = arch_z * math.sin(t * math.pi * 0.6) + droop_z * (t ** 1.7) * 0.55
-                sway = 0.05 * math.sin(t * 4.0 + fi)
-                pt = root_pt + f_dir * horiz + side * sway + Vector((0.0, 0.0, vert))
-                spine.append(pt)
-                hws.append(0.032 + 0.055 * math.sin(t * math.pi * 0.75))
-            _add_thick_ribbon(bm, spine, hws, thickness=0.016)
-            # Forked antler tips (2 branches starting cleanly inside the end of main blade)
-            fork_base = spine[-2]
-            for sign in (-1.0, 1.0):
-                b_dir = (f_dir * 0.88 + side * (0.45 * sign)).normalized()
-                b_spine = []
-                b_hws = []
-                for st in range(5):
-                    t = st / 4.0
-                    pt = fork_base + b_dir * (0.42 * cscale * t) + Vector((0.0, 0.0, -0.36 * (t ** 1.3) - 0.05 * t))
-                    b_spine.append(pt)
-                    b_hws.append(0.048 * (1.0 - 0.72 * t))
-                _add_thick_ribbon(bm, b_spine, b_hws, thickness=0.014)
-
-    # Also add low basal skirt fronds around the mossy boulders (strictly seated inside moss/boulders!)
-    for bi in range(8):
-        ang = 2.0 * math.pi * bi / 8.0 + 0.25
-        f_dir = Vector((math.cos(ang), math.sin(ang), 0.0))
-        side = Vector((-f_dir.y, f_dir.x, 0.0))
-        root_pt = Vector((0.45 * f_dir.x, 0.45 * f_dir.y, 0.56))
-        spine = []
-        hws = []
-        for st in range(6):
-            t = st / 5.0
-            pt = root_pt + f_dir * (0.98 * t) + Vector((0.0, 0.0, 0.34 * math.sin(t * math.pi * 0.78) - 0.03 * t))
-            spine.append(pt)
-            hws.append(0.035 + 0.05 * math.sin(t * math.pi))
-        _add_thick_ribbon(bm, spine, hws, thickness=0.016)
-    _finalize_object("Staghorn_Fertile_Fronds", bm, m_frond, 1.2)
 
     # 7. WroughtIron_Gothic_Alcove (perimeter rails, 4 Gothic corner arches, cupola, lectern post)
     bm = bmesh.new()
@@ -742,6 +907,97 @@ def build():
     _finalize_object("Brass_Misting_And_Plaque", bm, m_brass, 1.0)
 
 
+
+    GEO.clear()
+    # Curve each fork twice, with a continuous midrib and alternating curls.
+    colonies.append((V((.046,-.066,3.375)),V((.492,-.868,0)),.85))
+    m_frond.use_backface_culling=False
+    m_shield.use_backface_culling=False
+    def antler(p,a,horizontal,up,drop,halfwidth,steps,terminal,twist):
+        d=radial(a)
+        s=Z.cross(d)
+        rows=[]
+        uv=[]
+        for j in range(steps+1):
+            t=j/steps
+            v=t*(1.242-.242*t)
+            anchor=p+d*(horizontal*v)+s*(twist*.067*t*t)+Z*(up*sin(pi*.591*t)-drop*t*t)
+            w=halfwidth*(.94+.195*sin(pi*t)-(.87 if terminal else .15)*t*t)
+            row=[]
+            chart=[]
+            for k in range(-2,3) if steps==7 else (-2,0,2):
+                x=k*.5
+                offset=w*abs(x)*(.22+.066*sin(t*11))
+                edge=twist*x*w*t*(.36+.29*sin(5*t))
+                row.append(anchor+s*(x*w)+(Z*(1-.63*t)+d*t)*(offset+edge))
+                chart.append((.5+.49*x,t))
+            rows.append(row)
+            uv.append(chart)
+        weave(m_frond,rows,uv)
+        return rows[-1][len(rows[-1])//2]
+    for form in range(3):
+        group('Platycerium - hanging crown '+str(form+1))
+        oval(m_shield,(-.025,0,0),(.163,.299,.24),14,8)
+        # Sterile basal shield with a clasping lower cup and wavy top margins.
+        for layer in range(2):
+            rows=[]
+            coords=[]
+            for j in range(5):
+                t=j/4
+                row=[]
+                uv=[]
+                for k in range(17):
+                    a=(k/16-.5)*pi*1.1
+                    x=(.086+.127*t+.025*layer)*cos(a)
+                    y=(.178+.217*t)*sin(a)
+                    z=-.148+.395*t+.112*layer*t+.038*cos(a*8+form)*t**3
+                    row.append(V((x,y,z)))
+                    uv.append((k/16,t))
+                rows.append(row)
+                coords.append(uv)
+            weave(m_shield,rows,coords,True)
+        for j in range(8):
+            theta=(j-3.5)*.334+.106*seed(j,form)
+            size=.838+.316*seed(j,form*71)
+            rise=.174+.431*seed(13*j,form)
+            drop=.325+.216*seed(j,19+form)
+            if j%4==1:drop*=.36
+            base=V((.05,.133*sin(theta),.042*(j%2)))
+            fork=antler(base,theta,.586*size,rise,drop,.092*size,7,False,cos(j))
+            for sign in (-1,1):
+                q=theta+.338*sign
+                p=antler(fork,q,.288*size,.082,.285*size,.066*size,5,False,.71*sign)
+                for k in (-1,1):
+                    antler(p,q+.45*k,.185*size,.076,(.292+.061*k)*size,.042*size,4,True,.72*k)
+    group('Skirt - low glossy sword ferns')
+    for j in range(9):
+        a=TAU*j/9
+        length=.236+.226*seed(j,27)
+        antler(V((0,0,0)),a,length,.167+.157*seed(j,22),.157,.061,5,True,cos(j))
+    group('Bed - broken moss cushions')
+    for j in range(18):
+        a=j*2.4
+        r=1.04+.692*seed(j,17)
+        h=.814-.335*(r/1.96)**1.7
+        oval(m_moss,r*radial(a)+Z*(h-.039),(.17,.109,.073+.086*seed(j,3)),7,4)
+    group('Plinth - inlaid lectern and mist heads')
+    nameplate(m_iron,V((-.82,-2.35,.85))+plaque_rot.to_3x3()@(Z*.0175),.44,.32,math.radians(32),'STAGHORN')
+    for j in range(8):
+        p=r_mist*radial(j*TAU/8)+Z*z_mist
+        drum(m_brass,p-Z*.049,.04,.044,6)
+        drum(m_iron,p-Z*.076,.014,.025,8)
+
+
+    assemble()
+    for form in range(3):
+        linked('Platycerium - hanging crown '+str(form+1),[(p,atan2(d.y,d.x),size) for j,(p,d,size) in enumerate(colonies) if j%3==form])
+    rosettes=[]
+    for k in range(13):
+        a=k*TAU/13+.19
+        r=1.13+.326*seed(k)
+        h=.808-.335*(r/1.96)**1.7
+        rosettes.append((r*radial(a)+Z*(h-.062),a,.65+.403*seed(k,18)))
+    linked('Skirt - low glossy sword ferns',rosettes)
 if __name__ == "__main__":
     import base64
     import json
@@ -766,7 +1022,7 @@ if __name__ == "__main__":
             filepath=tmp_glb,
             export_format="GLB",
             export_image_format="JPEG",
-            export_image_quality=82,
+            export_jpeg_quality=82,
             export_yup=True,
             export_apply=True,
         )

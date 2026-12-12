@@ -184,7 +184,7 @@ def _make_pbr_material(name, base_rgb, rough, metal, seed, pattern="grain", coat
     tex_nrm = nt.nodes.new("ShaderNodeTexImage")
     tex_nrm.image = _pack_img("normal", nrm, False)
     nrm_node = nt.nodes.new("ShaderNodeNormalMap")
-    nrm_node.inputs["Strength"].default_value = 0.85
+    nrm_node.inputs["Strength"].default_value = .315 if pattern in ("bark","grain","wood") else .119
     nt.links.new(tex_nrm.outputs["Color"], nrm_node.inputs["Color"])
     nt.links.new(nrm_node.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
@@ -207,6 +207,8 @@ def _apply_box_uv(bm, scale=0.45):
 
 def _finalize_object(name, bm, mat, uv_scale=0.45):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if name in ('Black_Pine_Trunk_Branches','Bonsai_Moss_And_Soil','Raked_Gravel_Tray'):
+        for face in bm.faces:face.smooth=True
     _apply_box_uv(bm, uv_scale)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
@@ -285,6 +287,241 @@ def _add_lathe_at(bm, ox, oy, profile_rz, segs=10):
                 bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
 
 
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def seed(i, j=0):
+    n = (i*198491317 ^ j*6542989 ^ 0x85157af5) & 0xffffffff
+    n = ((n ^ (n >> 16))*0x7feb352d) & 0xffffffff
+    n = ((n ^ (n >> 15))*0x846ca68b) & 0xffffffff
+    return ((n ^ (n >> 16)) & 65535)/65535
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def cable(m, line, radius, n=8):
+    p = [V(c) for c in line]
+    radii = radius if isinstance(radius,list) else [radius]*len(p)
+    rows = []
+    for i, (a,r) in enumerate(zip(p,radii)):
+        d = (p[min(i+1,len(p)-1)]-p[max(i-1,0)]).normalized()
+        u = (u-d*u.dot(d)).normalized() if i else basis(d)[0]
+        v = d.cross(u)
+        rows.append([a+r*(cos(TAU*j/n)*u+sin(TAU*j/n)*v) for j in range(n)])
+    loft(m,rows)
+
+
+def oval(m, c, radii, n=12, k=6, rot=None):
+    x,y,z = radii
+    c = V(c)
+    u,v,w = (rot@X,rot@Y,rot@Z) if rot else (X,Y,Z)
+    dirs = [u*(x*cos(TAU*j/n))+v*(y*sin(TAU*j/n)) for j in range(n)]
+    rows = []
+    for i in range(k):
+        a = pi*((i+.5)/k-.5)
+        rows.append([c+w*(z*sin(a))+d*cos(a) for d in dirs])
+    loft(m,rows)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+def radial(a):
+    return X*cos(a)+Y*sin(a)
+
+
+def place(name,at,angle=0,scale=1):
+    p = bpy.data.objects.get(name)
+    p.location = at
+    p.rotation_euler = (0,0,angle)
+    p.scale = (scale,scale,scale)
+
+
+def linked(name,grouping):
+    x = bpy.data.objects.get(name)
+    for i,(p,a,s) in enumerate(grouping):
+        if i==0:
+            key = name
+        else:
+            key = name+' '+str(i+1)
+            copy = bpy.data.objects.new(key,x.data)
+            bpy.context.scene.collection.objects.link(copy)
+        place(key,p,a,s)
+
+
+def lettering(x,y,word,size,spacing=1):
+    # Five-column engraved lettering. Origin at centre, +Y upward.
+    alphabet = {'0':(14,17,19,21,25,17,14),'1':(4,12,4,4,4,4,14),
+                '2':(14,17,1,2,4,8,31),'3':(30,1,1,14,1,1,30),
+                '4':(2,6,10,18,31,2,2),'5':(31,16,16,30,1,1,30),
+                '6':(14,16,16,30,17,17,14),'7':(31,1,2,4,4,8,8),
+                '8':(14,17,17,14,17,17,14),'9':(14,17,17,15,1,1,14),
+                'A':(14,17,17,31,17,17,17),'B':(30,17,17,30,17,17,30),
+                'C':(15,16,16,16,16,16,15),'D':(30,17,17,17,17,17,30),
+                'E':(31,16,16,30,16,16,31),'F':(31,16,16,30,16,16,16),
+                'G':(15,16,16,23,17,17,15),'H':(17,17,17,31,17,17,17),
+                'I':(31,4,4,4,4,4,31),'J':(7,2,2,2,2,18,12),
+                'K':(17,18,20,24,20,18,17),'L':(16,16,16,16,16,16,31),
+                'M':(17,27,21,21,17,17,17),'N':(17,17,25,21,19,17,17),
+                'O':(14,17,17,17,17,17,14),'P':(30,17,17,30,16,16,16),
+                'Q':(14,17,17,17,21,18,13),'R':(30,17,17,30,20,18,17),
+                'S':(15,16,16,14,1,1,30),'T':(31,4,4,4,4,4,4),
+                'U':(17,17,17,17,17,17,14),'V':(17,17,17,17,17,10,4),
+                'W':(17,17,17,21,21,21,10),'X':(17,17,10,4,10,17,17),
+                'Y':(17,17,10,4,4,4,4),'Z':(31,1,2,4,8,16,31),
+                '.':(0,0,0,0,0,0,4),' ':(0,0,0,0,0,0,0)}
+    i=floor(x/size+((5+spacing)*len(word)-spacing)*.5)
+    j=floor(3.5-y/size)
+    if not (0<=i<(5+spacing)*len(word) and 0<=j<7):
+        return False
+    k=i%(5+spacing)
+    return k<5 and (alphabet[word[i//(5+spacing)]][j] & (16>>k))
+
+
+def nameplate(m,centre,sx,sy,angle,words):
+    # The dark inlay has a physical edge and remains legible at inspection
+    # distance even on a renderer without texture filtering.
+    basis=Matrix.Rotation(angle,3,'X')
+    p=V(centre)
+    size=min(.884*sx/(len(words)*6),sy*.064)
+    for j in range(-3,4):
+        n=len(words)*6
+        start=None
+        for i in range(-n,n+2,2):
+            active=lettering(i*.5+.25,j,words,1.)
+            if start is None and active:
+                start=i
+            if start is not None and not active:
+                w=.5*(i-start)
+                loc=p+basis@V((.25*(start+i)*size,j*size,-.0008))
+                box(m,loc,(w*size,size*.998,.004),0,basis)
+                start=None
+
+
+
 def build():
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
@@ -295,12 +532,12 @@ def build():
     for img in list(bpy.data.images):
         bpy.data.images.remove(img)
 
-    m_needles = _make_pbr_material("Black_Pine_Needles", (0.008, 0.054, 0.008), 0.85, 0.00, 301, "needles")
-    m_bark = _make_pbr_material("Black_Pine_Bark", (0.048, 0.032, 0.024), 0.85, 0.015, 302, "bark")
-    m_moss = _make_pbr_material("Humus_Moss_Bed", (0.015, 0.029, 0.005), 0.94, 0.00, 303, "grain")
+    m_needles = _make_pbr_material("Black_Pine_Needles", (.008,.077,.019), 0.85, 0.00, 301, "needles")
+    m_bark = _make_pbr_material("Black_Pine_Bark", (.049,.023,.012), 0.85, 0.015, 302, "bark")
+    m_moss = _make_pbr_material("Humus_Moss_Bed", (.035,.077,.009), 0.94, 0.00, 303, "grain")
     m_brass = _make_pbr_material("Aged_Brass", (0.306, 0.171, 0.037), 0.29, 0.91, 304, "brass", coat=0.25, coat_rough=0.18)
     m_cedar = _make_pbr_material("Dark_Cedar_Timber", (0.037, 0.017, 0.007), 0.60, 0.02, 305, "wood")
-    m_glaze = _make_pbr_material("Glazed_Stoneware", (0.013, 0.018, 0.041), 0.37, 0.05, 306, "glaze", coat=0.65, coat_rough=0.16)
+    m_glaze = _make_pbr_material("Glazed_Stoneware", (.009,.022,.063), 0.281, .035, 306, "glaze", coat=0.65, coat_rough=0.16)
     m_gran = _make_pbr_material("Granite_Weathered", (0.064, 0.064, 0.056), 0.81, 0.03, 307, "grain")
     m_gravel = _make_pbr_material("Raked_Gravel", (0.175, 0.160, 0.129), 0.89, 0.01, 308, "gravel")
 
@@ -326,7 +563,7 @@ def build():
     for cx, cy in corners:
         _add_box(bm, cx, cy, 0.31875, 0.14, 0.14, 0.6375)
     # Intermediate posts along back and sides
-    for px, py in ((0.0, 2.20), (-2.44, 0.0), (2.44, 0.0), (-1.22, -2.20), (1.22, -2.20)):
+    for px, py in ((0.0, 2.20), (-2.44, 0.0), (2.44, 0.0), (-1.22, -2.20), (1.22, -2.20),(.686,-2.20)):
         _add_box(bm, px, py, 0.31, 0.11, 0.11, 0.62)
     # Double horizontal timber rails (front open between X=-1.22 and +0.62 for step)
     for rz in (0.34, 0.56):
@@ -339,7 +576,7 @@ def build():
 
     # 4. Plaque_Lectern_Stand (X=[-1.01, -0.55], Y_bl=[-2.4675, -2.18], Z=[0.0, 0.9141])
     bm = bmesh.new()
-    _add_box(bm, -0.78, -2.32, 0.43, 0.09, 0.09, 0.86)
+    _add_box(bm, -0.78, -2.32, 0.408, 0.09, 0.09, 0.816)
     _add_box(bm, -0.78, -2.32, 0.04, 0.18, 0.18, 0.08)
     _add_box(bm, -0.78, -2.32, 0.84, 0.46, 0.30, 0.04, Matrix.Rotation(math.radians(32.0), 4, 'X'))
     _finalize_object("Plaque_Lectern_Stand", bm, m_cedar, 0.8)
@@ -367,23 +604,26 @@ def build():
             x = -2.16 + 4.32 * fx
             # Sinusoidal raked zen ridges (with curved wave around pedestal)
             dist_ped = math.hypot(x + 0.22, y - 0.20)
-            ridge = 0.024 * math.sin(y * 26.0 + 0.6 * math.exp(-((dist_ped - 1.35) ** 2) * 3.0))
+            ridge = .013*math.sin(y*14.33+1.98*math.exp(-((dist_ped-1.35)**2)*4.))
             z_top = 0.216 + ridge
             t_row.append(bm.verts.new((x, y, z_top)))
-            b_row.append(bm.verts.new((x, y, 0.14)))
+            b_row.append(bm.verts.new((x,y,.14)) if j in (0,ny) or i in (0,nx) else None)
         top_grid.append(t_row)
         bot_grid.append(b_row)
 
     for j in range(ny):
         for i in range(nx):
             bm.faces.new((top_grid[j][i], top_grid[j][i + 1], top_grid[j + 1][i + 1], top_grid[j + 1][i]))
-            bm.faces.new((bot_grid[j + 1][i], bot_grid[j + 1][i + 1], bot_grid[j][i + 1], bot_grid[j][i]))
+
     for i in range(nx):
         bm.faces.new((bot_grid[0][i], bot_grid[0][i + 1], top_grid[0][i + 1], top_grid[0][i]))
         bm.faces.new((top_grid[-1][i], top_grid[-1][i + 1], bot_grid[-1][i + 1], bot_grid[-1][i]))
     for j in range(ny):
         bm.faces.new((top_grid[j][0], top_grid[j + 1][0], bot_grid[j + 1][0], bot_grid[j][0]))
         bm.faces.new((bot_grid[j][nx], bot_grid[j + 1][nx], top_grid[j + 1][nx], top_grid[j][nx]))
+    # One planar underside replaces the gridded bottom below the stone apron.
+    bottom=bot_grid[0]+[r[-1] for r in bot_grid[1:]]+list(reversed(bot_grid[-1][:-1]))+[r[0] for r in reversed(bot_grid[1:-1])]
+    bm.faces.new(tuple(reversed(bottom)))
     _finalize_object("Raked_Gravel_Tray", bm, m_gravel, 0.8)
 
     # 6. Stone_Lantern_And_Boulders (lantern at X=0.92, Y_bl=-1.14, Z=0.14..1.89 + 2 boulders)
@@ -401,7 +641,7 @@ def build():
         _add_box(bm, px, py, 1.17, 0.06, 0.06, 0.38)
     # 6-sided curved pagoda roof + finial (Z = 1.32 .. 1.89)
     _add_lathe_at(bm, lx, ly, [
-        (0.0, 1.32), (0.24, 1.32), (0.48, 1.38), (0.38, 1.48),
+        (0.,1.32),(.24,1.32),(.405,1.36),(.489,1.401),(.443,1.42),(.331,1.445),
         (0.18, 1.60), (0.10, 1.68), (0.12, 1.75), (0.04, 1.84), (0.0, 1.89)
     ], segs=6)
     # Two faceted mossy garden boulders flanking left and right in the gravel tray
@@ -443,7 +683,7 @@ def build():
     ret = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
     for v in ret["verts"]:
         bump = 0.92 + 0.12 * math.sin(v.co.x * 4.2 + v.co.y * 3.1)
-        v.co = Vector((bcx + v.co.x * 0.96 * bump, bcy + v.co.y * 0.70 * bump, 1.24 + max(-0.18, v.co.z * 0.39 * bump)))
+        v.co = Vector((bcx + v.co.x * .947 * bump, bcy + v.co.y * .694 * bump, 1.227 + max(-.18, v.co.z * .358 * bump)))
     _finalize_object("Bonsai_Moss_And_Soil", bm, m_moss, 0.8)
 
     # 9. Black_Pine_Trunk_Branches (gnarled nebari roots + S-curved trunk + 10 branch arms)
@@ -468,7 +708,17 @@ def build():
         Vector((bcx - 0.02, bcy - 0.04, 3.54)),
     ]
     trunk_rads = [0.26, 0.21, 0.165, 0.13, 0.095, 0.055]
-    _add_tube(bm, trunk_pts, trunk_rads, segs=12)
+    path=[]
+    widths=[]
+    for k in range(5):
+        p,q=trunk_pts[k],trunk_pts[k+1]
+        u=(q-trunk_pts[max(k-1,0)])*.5
+        v=(trunk_pts[min(k+2,5)]-p)*.5
+        for j in range(4):
+            t=j/4
+            path.append(p+(q-p)*t*t*(3-2*t)+t*(1-t)*((1-t)*u-t*v))
+            widths.append((trunk_rads[k]*(1-t)+trunk_rads[k+1]*t)*(1+.06*math.sin(11*t+k)))
+    _add_tube(bm,path+[trunk_pts[-1]],widths+[trunk_rads[-1]],segs=12)
 
     # 10 sweeping asymmetric branches ending inside cloud needle pad centers
     pad_specs = [
@@ -490,28 +740,83 @@ def build():
         _add_tube(bm, [anchor, mid, tip], [0.095, 0.068, 0.042], segs=8)
     _finalize_object("Black_Pine_Trunk_Branches", bm, m_bark, 0.9)
 
-    # 10. Black_Pine_Needle_Pads (10 multi-lobe cloud-pruned foliage pads seated onto branch tips)
-    bm = bmesh.new()
-    for pi, (_, p_center, rx, ry, rz) in enumerate(pad_specs):
-        # Main pad + 2 overlapping side lobes per cloud pad for organic silhouette
-        lobes = [
-            (Vector((0.0, 0.0, 0.0)), 1.0, 1.0, 1.0),
-            (Vector((rx * 0.42, ry * 0.20, -0.03)), 0.65, 0.65, 0.78),
-            (Vector((-rx * 0.38, -ry * 0.18, -0.02)), 0.62, 0.62, 0.75),
-        ]
-        for li, (off, sx_f, sy_f, sz_f) in enumerate(lobes):
-            ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
-            c = p_center + off
-            for v in ret["verts"]:
-                z_val = v.co.z * rz * sz_f
-                # Flatten underside slightly for traditional cloud-pruned bonsai pad look
-                if z_val < 0.0:
-                    z_val *= 0.55
-                bump = 0.88 + 0.18 * math.sin(v.co.x * 4.5 + pi + li) * math.cos(v.co.y * 4.0 - li)
-                v.co = Vector((c.x + v.co.x * rx * sx_f * bump, c.y + v.co.y * ry * sy_f * bump, c.z + z_val * bump))
-    _finalize_object("Black_Pine_Needle_Pads", bm, m_needles, 1.2)
+
+    GEO.clear()
+    # Follow the ten old armature points. Three prototypes keep all shoots
+    # editable at the bud level while retaining irregular cloud outlines.
+    m_needles.use_backface_culling=False
+    m_moss.use_backface_culling=False
+    for form in range(3):
+        group('Pine - layered spray '+str(form+1))
+        for j in range(8):
+            a=j*TAU/8+.37*seed(j,form)
+            w=V((cos(a),.791*sin(a),0))
+            crotch=.227*w+Z*.021
+            tip=w*(.418+.141*seed(21*j,form))+Z*(.064*seed(j,form)-.028)
+            cable(m_bark,[-Z*.02,crotch,tip],[.038,.023,.009],5)
+            for k in range(3):
+                bud=crotch.lerp(tip,k*.5)
+                if k==0:bud=V((0,0,-.02)).lerp(crotch,.655)
+                for q in range(27):
+                    theta=2.39996*q+.71*j
+                    d=radial(theta)
+                    height=.047+.158*seed(q+j*50,k*47+form)
+                    signed=height if q%6 else -.27*height
+                    end=bud+d*(.118+.086*seed(q,j))+Z*signed
+                    side=.017*Z.cross(d)
+                    bent=bud.lerp(end,.385)+Z*.021
+                    color=m_moss if q%13==0 else m_needles
+                    emit(color,[bud,bent+side,end,bent-side],[(0,1,2,3)],smooth=True)
+    group('Pine - exposed fluted root flare')
+    for j in range(8):
+        a=.866*j
+        p=V((bcx-.069,bcy,1.646))
+        w=V((cos(a),.703*sin(a),0))
+        cable(m_bark,[p,p+.193*w-.044*Z,p+.356*w-.095*Z,p+.565*w-.142*Z,p+.611*w-.273*Z],[.091,.081,.063,.041,.017],6)
+    for j in range(5):
+        line=[p+r*radial(TAU*j/5+.476*i) for i,(r,p) in enumerate(zip(trunk_rads,trunk_pts))]
+        cable(m_bark,line,[.047,.044,.034,.026,.019,.01],5)
+    group('Temple lantern - pierced doors and lacquer finial')
+    for j in range(4):
+        a=TAU*j/4
+        v=radial(a)
+        t=Z.cross(v)
+        for i in (-1,0,1):
+            box(m_cedar,V((lx,ly,1.178))+v*.124+t*i*.049,(.018,.015,.338),0,Matrix.Rotation(a,3,'Z'))
+        for h in (1.066,1.288):
+            box(m_cedar,V((lx,ly,h))+v*.123,(.025,.244,.024),0,Matrix.Rotation(a,3,'Z'))
+    drum(m_brass,(lx,ly,1.057),.097,.083,12)
+    drum(m_brass,(lx,ly,1.709),.097,.043,12)
+    group('Basin - gilt key and emerald cushions')
+    box(m_brass,(bcx,bcy-.806,1.28),(2.103,.016,.014))
+    for side in (-1,1):
+        box(m_brass,(bcx+1.086*side,bcy,1.28),(.016,1.51,.014))
+    for j in range(12):
+        a=2.4*j
+        p=V((bcx+.754*cos(a),bcy+.533*sin(a),1.324))
+        oval(m_moss,p,(.17,.115,.109+.061*seed(j)),8,4)
+    group('Pedestal - recessed black granite panels')
+    for i in range(3):
+        x=-.887+.666*i
+        box(m_gran,(x,-.587,.56),(.573,.053,.276),.014)
+        box(m_cedar,(x,-.618,.56),(.384,.019,.116),.008)
+        box(m_gran,(x,-.63,.56),(.356,.014,.087),.005)
+    for sign in (-1,1):
+        for i in range(2):
+            box(m_gran,(-.22+sign*1.023,-.173+.745*i,.56),(.046,.608,.276),.01)
+    for i in range(4):
+        p=V((-.947+i*.48,-.595,.782))
+        box(m_cedar,p,(.171,.072,.074),.01)
+    group('Lectern - inlaid identification')
+    nameplate(m_cedar,V((-.78,-2.32,.865))+Matrix.Rotation(math.radians(32),3,'X')@(Z*.0125),.42,.27,math.radians(32),'BLACK PINE')
 
 
+    assemble()
+    for form in range(3):
+        instances=[]
+        for j,(_,centre,rx,ry,rz) in enumerate(pad_specs):
+            if j%3==form:instances.append((centre,seed(j,3)*.917-.41,rx/.695))
+        linked('Pine - layered spray '+str(form+1),instances)
 if __name__ == "__main__":
     import base64
     import json
@@ -536,7 +841,7 @@ if __name__ == "__main__":
             filepath=tmp_glb,
             export_format="GLB",
             export_image_format="JPEG",
-            export_image_quality=82,
+            export_jpeg_quality=82,
             export_yup=True,
             export_apply=True,
         )
