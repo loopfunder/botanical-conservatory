@@ -91,3 +91,32 @@ export function wingAtZ(z) {
   if (z >= -38.5) return 'Orchid Gallery';
   return 'Arid Pavilion';
 }
+
+// A centered model sits 4 cm above the bay floor. Keep the glasshouse aisle
+// in front of it and leave the bottom edge clear for the caption.
+export function frameBay(item, aspect, fov = 52) {
+  const place = bayPlacement(item.id);
+  const [w, h, d] = item.geometry?.bounds?.extent ?? [CONSERVATORY.baySize, 5.4, CONSERVATORY.baySize];
+  const rotunda = place.wing === 'Rotunda Alcove';
+  const rad = Math.PI / 180;
+  const yaw = (rotunda ? -9 : 8) * rad;
+  const elevation = (h < 0.7 * Math.max(w, d) ? 34 : 20) * rad;
+  const tanY = Math.tan(fov * rad / 2);
+  let radius = 3;
+  for (const x of [-w / 2, w / 2]) for (const y of [-h / 2, h / 2]) for (const z of [-d / 2, d / 2]) {
+    const forward = x * Math.sin(yaw) + z * Math.cos(yaw);
+    const depth = forward * Math.cos(elevation) + y * Math.sin(elevation);
+    const horizontal = x * Math.cos(yaw) - z * Math.sin(yaw);
+    const vertical = y * Math.cos(elevation) - forward * Math.sin(elevation);
+    radius = Math.max(radius, depth + Math.max(
+      Math.abs(horizontal) / (tanY * aspect * 0.92),
+      Math.abs(vertical) / (tanY * 0.82),
+    ));
+  }
+  return {
+    target: [place.x, h / 2 + 0.04, place.z],
+    theta: place.facing + yaw,
+    phi: Math.PI / 2 - elevation,
+    radius,
+  };
+}

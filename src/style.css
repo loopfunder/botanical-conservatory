@@ -78,6 +78,7 @@ a { color: var(--accent); }
   align-items: center;
   justify-content: space-between;
 }
+.toolbar-group[hidden] { display: none; }
 .toolbar-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
 
 .stage-wrap {
@@ -86,10 +87,15 @@ a { color: var(--accent); }
   height: 550px;
   background: #d8e6de;
 }
+#stage canvas { touch-action: pan-y pinch-zoom; }
 #stage, #stage canvas { width: 100%; height: 100%; display: block; }
 #plate-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
 .conservatory-hud {
+  max-width: calc(100% - 1.7rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   position: absolute;
   left: 0.85rem;
   bottom: 0.85rem;
