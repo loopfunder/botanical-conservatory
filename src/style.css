@@ -49,7 +49,8 @@ a { color: var(--accent); }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.74rem; color: var(--brass); font-weight: 600; margin: 0 0 0.4rem; }
 .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3.8vw, 2.95rem); line-height: 1.08; margin: 0 0 0.75rem; font-weight: 500; color: #152b21; }
 .hero p { color: var(--muted); margin: 0 0 0.9rem; max-width: 56ch; }
-.hero-shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; aspect-ratio: 16 / 10; object-fit: cover; background: #dfe9e2; }
+.hero > picture { min-width: 0; }
+.hero-shot { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; background: #dfe9e2; }
 .stats-pill { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
 
 .workspace {
@@ -78,6 +79,7 @@ a { color: var(--accent); }
   align-items: center;
   justify-content: space-between;
 }
+.toolbar-group[hidden] { display: none; }
 .toolbar-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
 
 .stage-wrap {
@@ -86,10 +88,15 @@ a { color: var(--accent); }
   height: 550px;
   background: #d8e6de;
 }
+#stage canvas { touch-action: pan-y pinch-zoom; }
 #stage, #stage canvas { width: 100%; height: 100%; display: block; }
 #plate-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
 .conservatory-hud {
+  max-width: calc(100% - 1.7rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   position: absolute;
   left: 0.85rem;
   bottom: 0.85rem;

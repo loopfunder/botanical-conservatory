@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "files": [
+    "docs/ROCKERY.md",
+    "tools/blender/export_part.py",
+    "tools/build_part.py",
+    "tools/refine_agave.py",
+    "tools/rockery/original.gltf"
+  ]
+}

@@ -29,7 +29,7 @@
   </g>
 
   <!-- Botanical specimen silhouette -->
-  
+
     <path d="M90,142 V92 A30,26 0 0 1 150,92 V142" fill="none" stroke="#6c4220" stroke-width="1.5"/>
     <path d="M96,142 V94 A24,20 0 0 1 144,94 V142" fill="none" stroke="#1f5a44" stroke-width="1" stroke-dasharray="2.5 2"/>
     <line x1="108" y1="78" x2="108" y2="96" stroke="#1f5a44" stroke-width="1"/>
@@ -48,5 +48,5 @@
 
   <!-- Footer -->
   <text x="12" y="168" font-family="ui-monospace,monospace" font-size="7.4" fill="#4f544a">ROTUNDA ALCOVE · 6m × 6m</text>
-  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#7c4c24">OPEN</text>
+  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#7c4c24">BUILT</text>
 </svg>

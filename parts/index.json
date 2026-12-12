@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 30,
-    "built": 3,
-    "open": 27
+    "built": 8,
+    "open": 22
   },
   "credits": [
     {
@@ -22,6 +22,41 @@
         {
           "id": "b003",
           "title": "Ancient Japanese Black Pine Bonsai Basin"
+        }
+      ]
+    },
+    {
+      "handle": "~studio-vet-beta",
+      "bays": [
+        {
+          "id": "b004",
+          "title": "Nepenthes Hanging Pitcher Arbour"
+        }
+      ]
+    },
+    {
+      "handle": "~kestrel-workshop",
+      "bays": [
+        {
+          "id": "b009",
+          "title": "Desert Agave & Basalt Rockery"
+        }
+      ]
+    },
+    {
+      "handle": "~loopfunder-team",
+      "bays": [
+        {
+          "id": "b010",
+          "title": "Lion Court — Lotus & Koi Stone Reflecting Basin"
+        },
+        {
+          "id": "b021",
+          "title": "The Jade Walk — Weeping Jade Vine Iron Pergola"
+        },
+        {
+          "id": "b027",
+          "title": "Meridian Yard — Saguaro & Organ Pipe Cactus Terrace"
         }
       ]
     }
@@ -91,7 +126,7 @@
         },
         "preview": "thumbs/slot-b001.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b001/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b001/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -107,22 +142,22 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "1abd91af29046e0c6448b63632c55fa73ff29125ca84d1ff862220423d77e777",
-        "total_bytes": 1672464
+        "bundle_sha256": "5c03eae21641c853e090d050bf62a4beb338cf22e34e1ef90e2666ceef7ab3f9",
+        "total_bytes": 1210985
       },
       "geometry": {
-        "triangles": 14768,
-        "vertices": 31102,
-        "parts": 8,
+        "triangles": 24776,
+        "vertices": 28964,
+        "parts": 36,
         "materials": 8,
         "textures": 24,
         "height_m": 5.02,
-        "surface_area_m2": 174.61,
+        "surface_area_m2": 176.73,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.5429,
-        "distinct_normals": 1822,
-        "total_bytes": 1672464,
+        "off_axis_area_share": 0.5494,
+        "distinct_normals": 1927,
+        "total_bytes": 1210985,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -141,7 +176,7 @@
             4.982400178909302
           ]
         },
-        "fingerprint_hash": "2fbe8e73bbb42fe7110e85a91059cb6c4f1434f5181a2dc50ee340e5b63591d7"
+        "fingerprint_hash": "a3fb84293806dba009636b69e3c93759cfbb8a99e89449455ab01a67ee65a0b7"
       }
     },
     {
@@ -208,7 +243,7 @@
         },
         "preview": "thumbs/slot-b002.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b002/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b002/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -224,41 +259,41 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "767db02b07cc240d5caf0174cd2266d228f7890e7c42b135c38cccb6c7c45559",
-        "total_bytes": 1303664
+        "bundle_sha256": "d6bb9e0ff3bbe4d805b59b8adb45ffc4193bf9be3f030d945196c169b789ac94",
+        "total_bytes": 1670365
       },
       "geometry": {
-        "triangles": 12088,
-        "vertices": 23077,
-        "parts": 8,
+        "triangles": 24640,
+        "vertices": 29169,
+        "parts": 17,
         "materials": 8,
         "textures": 24,
         "height_m": 6.21,
-        "surface_area_m2": 202.13,
+        "surface_area_m2": 222.33,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.4389,
-        "distinct_normals": 1423,
-        "total_bytes": 1303664,
+        "off_axis_area_share": 0.4907,
+        "distinct_normals": 1825,
+        "total_bytes": 1670365,
         "file_count": 3,
         "bounds": {
           "min": [
-            -2.659592390060425,
+            -2.427800178527832,
             0,
-            -2.4632983207702637
+            -2.427800178527832
           ],
           "max": [
-            2.50187611579895,
+            2.427800178527832,
             6.210000038146973,
-            2.8820784091949463
+            2.6500000953674316
           ],
           "extent": [
-            5.161468505859375,
+            4.855600357055664,
             6.210000038146973,
-            5.34537672996521
+            5.077800273895264
           ]
         },
-        "fingerprint_hash": "84293e172a68d4bf2c560240e7b832550e2f1fc0cfe6cc27bdacba9df4d09f63"
+        "fingerprint_hash": "e99cdc8687c4cf1a0aa13146c6a0c15491b9d0e1b0994a7d12a0920be9398e6d"
       }
     },
     {
@@ -325,7 +360,7 @@
         },
         "preview": "thumbs/slot-b003.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b003/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b003/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -341,22 +376,22 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "ab4128810650db5887a6aae68b32bf1aeae914aabd592f54bddf454d8f7ca044",
-        "total_bytes": 1099033
+        "bundle_sha256": "f81e8499ceb9040afbb6f611cb137c0047bf7232a6b538a80651a83016153de3",
+        "total_bytes": 1193568
       },
       "geometry": {
-        "triangles": 9616,
-        "vertices": 18330,
-        "parts": 10,
+        "triangles": 24370,
+        "vertices": 39547,
+        "parts": 47,
         "materials": 8,
         "textures": 24,
         "height_m": 3.9,
-        "surface_area_m2": 214.47,
+        "surface_area_m2": 218.08,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.2934,
-        "distinct_normals": 1401,
-        "total_bytes": 1099033,
+        "off_axis_area_share": 0.2952,
+        "distinct_normals": 1697,
+        "total_bytes": 1193568,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -366,16 +401,16 @@
           ],
           "max": [
             2.5199999809265137,
-            3.9045212268829346,
+            3.9002308790806026,
             2.5500001907348633
           ],
           "extent": [
             5.039999961853027,
-            3.9045212268829346,
+            3.9002308790806026,
             4.830000162124634
           ]
         },
-        "fingerprint_hash": "187d57c558c04c8160b2d1340f3bac29ae3bc2cb212c32d67381c84829362f5f"
+        "fingerprint_hash": "a14fea79b4c8340a2f18aecd0761c1bf491ad416f9987cfec34c64b00e0458fd"
       }
     },
     {
@@ -386,8 +421,8 @@
       "tier": "starter",
       "points": 2,
       "family": "hanging-arbour",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~studio-vet-beta",
       "arrivedAt": null,
       "bay_center": [
         7.2,
@@ -413,7 +448,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b004.svg",
+      "preview": "shots/parts/b004.jpg",
       "detail": {
         "summary": "Arched Victorian wrought-iron pergola suspending copper wire baskets of mottled crimson-and-olive Nepenthes pitcher plants over damp moss-lined slate drip troughs.",
         "wing": "Fernery Wing",
@@ -442,7 +477,7 @@
         },
         "preview": "thumbs/slot-b004.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b004/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b004/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -450,8 +485,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b004/part.gltf",
+        "metaUrl": "parts/b004/part.json",
+        "title": "Nepenthes Hanging Pitcher Arbour",
+        "note": "Twin-ribbed wrought-iron arch with ring lattice, three aged copper wire baskets lined with sphagnum, mottled crimson-and-olive Nepenthes pitchers on curling tendrils, over a mossy wet slate drip trough.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "e31f179468e7f76a42885901e3988209ece3429a3d449379e8e9c42ccf1aab73",
+        "total_bytes": 1479980
+      },
+      "geometry": {
+        "triangles": 24936,
+        "vertices": 21401,
+        "parts": 11,
+        "materials": 7,
+        "textures": 21,
+        "height_m": 4.76,
+        "surface_area_m2": 61.98,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.5919,
+        "distinct_normals": 2073,
+        "total_bytes": 1479980,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -2.2850000858306885,
+            0,
+            -1.1200000047683716
+          ],
+          "max": [
+            2.2850000858306885,
+            4.759999752044678,
+            1.1200000047683716
+          ],
+          "extent": [
+            4.570000171661377,
+            4.759999752044678,
+            2.240000009536743
+          ]
+        },
+        "fingerprint_hash": "3daa765ba2ff9daeea5b835899d5d0f97b383ce882387f03b2a50fcb153dab6f"
+      }
     },
     {
       "id": "b005",
@@ -517,7 +594,7 @@
         },
         "preview": "thumbs/slot-b005.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b005/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b005/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -592,7 +669,7 @@
         },
         "preview": "thumbs/slot-b006.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b006/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b006/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -667,7 +744,7 @@
         },
         "preview": "thumbs/slot-b007.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b007/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b007/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -742,7 +819,7 @@
         },
         "preview": "thumbs/slot-b008.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b008/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b008/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -761,8 +838,8 @@
       "tier": "starter",
       "points": 2,
       "family": "desert-rockery",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~kestrel-workshop",
       "arrivedAt": null,
       "bay_center": [
         7.2,
@@ -788,7 +865,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b009.svg",
+      "preview": "shots/parts/b009.jpg",
       "detail": {
         "summary": "Architectural blue-grey Agave americana rosettes and ribbed golden barrel cacti arranged among fractured dark volcanic basalt boulders, crushed ochre gravel, and weathered iron curbing.",
         "wing": "Arid Pavilion",
@@ -817,7 +894,7 @@
         },
         "preview": "thumbs/slot-b009.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b009/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b009/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -825,8 +902,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b009/part.gltf",
+        "metaUrl": "parts/b009/part.json",
+        "title": "Desert Agave & Basalt Rockery",
+        "note": "Blue-grey agave rosettes, one sending up a branched flowering stalk, with ribbed golden barrel cacti among fractured basalt boulders on a crushed ochre gravel mound inside weathered cast-iron curbing.",
+        "licence": "CC-BY-4.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "4ba0d14e0b4317ecb0266c364ff559b0bcbf32369bf9636faf4f1b370b2c118c",
+        "total_bytes": 1849402
+      },
+      "geometry": {
+        "triangles": 24748,
+        "vertices": 35066,
+        "parts": 77,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 5.51,
+        "surface_area_m2": 119.96,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.6567,
+        "distinct_normals": 2211,
+        "total_bytes": 1849402,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -2.9200000762939453,
+            0,
+            -2.9200000762939453
+          ],
+          "max": [
+            2.9200000762939453,
+            5.513225078582764,
+            2.9200000762939453
+          ],
+          "extent": [
+            5.840000152587891,
+            5.513225078582764,
+            5.840000152587891
+          ]
+        },
+        "fingerprint_hash": "a4b88d44c329b33f967f0756a8b08440ed39957083591c3c8a2355b8954d8faa"
+      }
     },
     {
       "id": "b010",
@@ -836,8 +955,8 @@
       "tier": "standard",
       "points": 4,
       "family": "water-basin",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "bay_center": [
         8.91,
@@ -863,7 +982,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b010.svg",
+      "preview": "shots/parts/b010.jpg",
       "detail": {
         "summary": "Raised carved travertine water tank with bronze lion-head overflow spout, broad floating Nelumbo lotus pads, pale blush blossoms, and submerged dark river pebbles.",
         "wing": "Rotunda Alcove",
@@ -892,7 +1011,7 @@
         },
         "preview": "thumbs/slot-b010.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b010/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b010/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -900,8 +1019,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b010/part.gltf",
+        "metaUrl": "parts/b010/part.json",
+        "title": "Lion Court — Lotus & Koi Stone Reflecting Basin",
+        "note": "Patinated lion spillway above an octagonal travertine pool. Pleated lotus pads shelter painted koi over a submerged pebble bed. Hand-modelled buds and open flowers carry the blush of the petal tips into the carved frieze.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "97e4bb2d3f6b728f09c7c15070ca6cccccfef88535651fa9646d1cf731f98af8",
+        "total_bytes": 1276249
+      },
+      "geometry": {
+        "triangles": 43918,
+        "vertices": 42116,
+        "parts": 95,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 2.77,
+        "surface_area_m2": 228.68,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.4287,
+        "distinct_normals": 2295,
+        "total_bytes": 1276249,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -2.547999858856201,
+            0,
+            -2.7330000400543213
+          ],
+          "max": [
+            2.547999858856201,
+            2.7730000019073486,
+            2.547999858856201
+          ],
+          "extent": [
+            5.095999717712402,
+            2.7730000019073486,
+            5.2809998989105225
+          ]
+        },
+        "fingerprint_hash": "0e8bc05d4dcf436d1cdec17ce3a2e8282ef0a1c07ea0ee1b02e6fb0457810402"
+      }
     },
     {
       "id": "b011",
@@ -967,7 +1128,7 @@
         },
         "preview": "thumbs/slot-b011.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b011/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b011/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1042,7 +1203,7 @@
         },
         "preview": "thumbs/slot-b012.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b012/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b012/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1117,7 +1278,7 @@
         },
         "preview": "thumbs/slot-b013.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b013/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b013/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1192,7 +1353,7 @@
         },
         "preview": "thumbs/slot-b014.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b014/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b014/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1267,7 +1428,7 @@
         },
         "preview": "thumbs/slot-b015.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b015/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b015/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1342,7 +1503,7 @@
         },
         "preview": "thumbs/slot-b016.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b016/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b016/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1417,7 +1578,7 @@
         },
         "preview": "thumbs/slot-b017.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b017/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b017/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1492,7 +1653,7 @@
         },
         "preview": "thumbs/slot-b018.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b018/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b018/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1567,7 +1728,7 @@
         },
         "preview": "thumbs/slot-b019.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b019/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b019/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1642,7 +1803,7 @@
         },
         "preview": "thumbs/slot-b020.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b020/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b020/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1661,8 +1822,8 @@
       "tier": "showcase",
       "points": 6,
       "family": "hanging-arbour",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "bay_center": [
         8.91,
@@ -1688,7 +1849,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b021.svg",
+      "preview": "shots/parts/b021.jpg",
       "detail": {
         "summary": "Soaring curved cast-iron pergola draped in woody Strongylodon macrobotrys vines and pendulous turquoise-jade claw-shaped blossom racemes over a mossy carved stone bench.",
         "wing": "Rotunda Alcove",
@@ -1717,7 +1878,7 @@
         },
         "preview": "thumbs/slot-b021.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b021/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b021/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1725,8 +1886,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b021/part.gltf",
+        "metaUrl": "parts/b021/part.json",
+        "title": "The Jade Walk — Weeping Jade Vine Iron Pergola",
+        "note": "A barrel vault of green iron shelters a carved limestone seat and mosaic floor. Twisted vines reach a ceiling of trifoliate leaves, hung with turquoise sprays of Strongylodon macrobotrys and pale unopened buds.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "74742c41c165d40c58ca85159e992df773bae72d79af9d10afe86bb1375ebb8a",
+        "total_bytes": 1066054
+      },
+      "geometry": {
+        "triangles": 64596,
+        "vertices": 60265,
+        "parts": 170,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 4.58,
+        "surface_area_m2": 260.89,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.524,
+        "distinct_normals": 2328,
+        "total_bytes": 1066054,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -2.812674014224836,
+            0,
+            -2.3910667057124715
+          ],
+          "max": [
+            2.8083130871233193,
+            4.5796494108097425,
+            2.4520896365599816
+          ],
+          "extent": [
+            5.620987101348155,
+            4.5796494108097425,
+            4.843156342272453
+          ]
+        },
+        "fingerprint_hash": "662e3c0ea3482b1969a47b94f136c5df69352e47a13527fd229c000b3b328baf"
+      }
     },
     {
       "id": "b022",
@@ -1792,7 +1995,7 @@
         },
         "preview": "thumbs/slot-b022.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b022/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b022/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1867,7 +2070,7 @@
         },
         "preview": "thumbs/slot-b023.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b023/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b023/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -1942,7 +2145,7 @@
         },
         "preview": "thumbs/slot-b024.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b024/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b024/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -2017,7 +2220,7 @@
         },
         "preview": "thumbs/slot-b025.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b025/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b025/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -2092,7 +2295,7 @@
         },
         "preview": "thumbs/slot-b026.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b026/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b026/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 2.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 4 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (showcase): 8000 to 65000 unique triangles, >= 6 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -2111,8 +2314,8 @@
       "tier": "standard",
       "points": 4,
       "family": "desert-rockery",
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "bay_center": [
         -7.2,
@@ -2138,7 +2341,7 @@
           3
         ]
       },
-      "preview": "thumbs/slot-b027.svg",
+      "preview": "shots/parts/b027.jpg",
       "detail": {
         "summary": "Ribbed columnar Carnegiea and Stenocereus cacti standing in stepped ochre sandstone terraces with weathered terracotta shards and iron sun-gauge posts.",
         "wing": "Arid Pavilion",
@@ -2167,7 +2370,7 @@
         },
         "preview": "thumbs/slot-b027.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b027/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b027/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -2175,8 +2378,50 @@
           "Passes tools/desk-check/local.mjs and Modal L4 4-view Cycles visual jury (median >= 0.70)."
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/b027/part.gltf",
+        "metaUrl": "parts/b027/part.json",
+        "title": "Meridian Yard — Saguaro & Organ Pipe Cactus Terrace",
+        "note": "Columnar cacti climb stepped ochre beds. A branching saguaro bears a crown of cream flowers above an organ-pipe colony, iron sun gauge, weathered pottery, gravel mulch and split slabs of stratified sandstone.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "2930faba98221079dc5d07b0883ffd73acd1d8009fdb6dcbb83cfa0f6ec8f06a",
+        "total_bytes": 1777906
+      },
+      "geometry": {
+        "triangles": 42360,
+        "vertices": 48752,
+        "parts": 83,
+        "materials": 8,
+        "textures": 24,
+        "height_m": 5.48,
+        "surface_area_m2": 219.54,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.3476,
+        "distinct_normals": 2281,
+        "total_bytes": 1777906,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -2.6454999446868896,
+            0,
+            -2.2279999256134033
+          ],
+          "max": [
+            2.6454999446868896,
+            5.484684061595072,
+            2.2279999256134033
+          ],
+          "extent": [
+            5.290999889373779,
+            5.484684061595072,
+            4.455999851226807
+          ]
+        },
+        "fingerprint_hash": "0d696109d8769cb3a2e8ed5a240694eba31f79eca17bcab381a48dc203d0741a"
+      }
     },
     {
       "id": "b028",
@@ -2242,7 +2487,7 @@
         },
         "preview": "thumbs/slot-b028.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b028/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b028/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -2317,7 +2562,7 @@
         },
         "preview": "thumbs/slot-b029.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b029/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b029/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.5 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (standard): 4000 to 45000 unique triangles, >= 4 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",
@@ -2392,7 +2637,7 @@
         },
         "preview": "thumbs/slot-b030.svg",
         "needs": [
-          "Blender 4+ embedded glTF 2.0 bundle at parts/b030/part.gltf + part.json (<= 2 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
+          "Blender 4+ embedded glTF 2.0 bundle at parts/b030/part.gltf + part.json (+ optional build.py, <= 8 MiB) or Rung 2/3 2K PBR .glb via stage_asset.",
           "Bay footprint in bay-local metres (Y up): 6m x 6m (X [-3.0..3.0] m, Z [-3.0..3.0] m), height 1.2 to 8.5 m.",
           "Realistic non-pastel Victorian botanical materials with >= 3 PBR materials and >= 2 baked PBR texture maps (albedo + roughness/normal).",
           "Triangle budget (starter): 2000 to 25000 unique triangles, >= 3 mesh parts, grounded at Y = 0.0 m (Blender Z = 0.0 m).",

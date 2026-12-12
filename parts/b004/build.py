@@ -142,8 +142,8 @@ def tex_moss(n):
     clump = fbm(n, 8, 5, 51)
     fine = pnoise(n, 96, seed=52)
     dry = ramp(fbm(n, 3, 3, 53), 0.6, 0.8)
-    alb = mix(np.broadcast_to(hexrgb("#24341a"), (n, n, 3)), hexrgb("#4c6a26"), clump * 1.2 - 0.1)
-    alb = mix(alb, hexrgb("#6a7a30"), fine * clump * 0.5)
+    alb = mix(np.broadcast_to(hexrgb("#071c05"), (n, n, 3)), hexrgb("#344408"), clump * 1.2 - 0.1)
+    alb = mix(alb, hexrgb("#635e10"), fine * clump * 0.5)
     alb = mix(alb, hexrgb("#5a4a2a"), dry * 0.6)
     rough = 0.9 + 0.08 * fine
     metal = np.zeros((n, n))
@@ -159,10 +159,10 @@ def tex_leaf(n):
     rib = np.exp(-(d / 0.035) ** 2)
     veins = (0.5 + 0.5 * np.cos((V * 26 - d * 9) * 2 * math.pi)) ** 8 * ramp(d, 0.03, 0.08)
     blot = fbm(n, 6, 4, 61)
-    alb = mix(np.broadcast_to(hexrgb("#3d4d1a"), (n, n, 3)), hexrgb("#56661f"), blot)
-    alb = mix(alb, hexrgb("#7c7a36"), veins * 0.35)
-    alb = mix(alb, hexrgb("#8c5a2a"), rib * 0.9)
-    alb = mix(alb, hexrgb("#5d2a1c"), ramp(d, 0.42, 0.5) * 0.6)
+    alb = mix(np.broadcast_to(hexrgb("#051f0c"), (n, n, 3)), hexrgb("#245618"), blot)
+    alb = mix(alb, hexrgb("#589b30"), veins * 0.35)
+    alb = mix(alb, hexrgb("#b2a746"), rib * 0.9)
+    alb = mix(alb, hexrgb("#4f1c0d"), ramp(d, 0.42, 0.5) * 0.6)
     rough = 0.42 + 0.12 * blot
     metal = np.zeros((n, n))
     h = -rib * 1.2 + veins * 0.25 + blot * 0.1
@@ -176,14 +176,14 @@ def tex_pitcher(n):
     U, V = np.meshgrid(u, v)
     mottle = fbm(n, 9, 4, 71, cells_y=6)
     spots = ramp(fbm(n, 18, 3, 72, cells_y=12), 0.44, 0.58)
-    density = 0.55 + 0.45 * ramp(V, 0.0, 0.75)
+    density = 0.52 + 0.55 * ramp(V, 0.0, 0.75)
     crimson = np.clip(spots * density + ramp(mottle, 0.45, 0.68) * 0.7, 0, 1)
-    alb = mix(np.broadcast_to(hexrgb("#5f6424"), (n, n, 3)), hexrgb("#4a5119"), mottle)
-    alb = mix(alb, hexrgb("#6e1519"), crimson * 0.95)
+    alb = mix(np.broadcast_to(hexrgb("#c69730"), (n, n, 3)), hexrgb("#61630b"), mottle)
+    alb = mix(alb, hexrgb("#850313"), crimson * .87+.13)
     # peristome band with radial ridges
     band = ramp(V, 0.8, 0.82) * (1 - ramp(V, 0.955, 0.97))
     ridges = 0.5 + 0.5 * np.cos(U * 2 * math.pi * 48)
-    per = mix(np.broadcast_to(hexrgb("#8a1d22"), (n, n, 3)), hexrgb("#4a0c12"), ridges * 0.7)
+    per = mix(np.broadcast_to(hexrgb("#df4526"), (n, n, 3)), hexrgb("#5e030c"), ridges * .89)
     alb = mix(alb, per, band)
     inner = ramp(V, 0.965, 0.985)
     alb = mix(alb, hexrgb("#3a2414"), inner * 0.8)
@@ -213,7 +213,7 @@ def make_material(name, texfn, normal_strength=0.9, size=TEX):
             mat.use_nodes = True
         except Exception:
             pass
-    mat.use_backface_culling = True
+    mat.use_backface_culling = texfn not in (tex_leaf,tex_pitcher)
     nt = mat.node_tree
     bsdf = next((nd for nd in nt.nodes if nd.type == "BSDF_PRINCIPLED"), None)
     out = next((nd for nd in nt.nodes if nd.type == "OUTPUT_MATERIAL"), None)
@@ -223,6 +223,10 @@ def make_material(name, texfn, normal_strength=0.9, size=TEX):
         out = nt.nodes.new("ShaderNodeOutputMaterial")
     if not out.inputs["Surface"].is_linked:
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    # The peristome is glossy even where the mottled body starts to dry.
+    if texfn in (tex_leaf, tex_pitcher):
+        bsdf.inputs['Coat Weight'].default_value = .304 if texfn is tex_pitcher else .115
+        bsdf.inputs['Coat Roughness'].default_value = .182 if texfn is tex_pitcher else .31
     t_alb = nt.nodes.new("ShaderNodeTexImage")
     t_alb.image = _pack(f"{name}_albedo", alb, True)
     nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
@@ -235,7 +239,7 @@ def make_material(name, texfn, normal_strength=0.9, size=TEX):
     t_n = nt.nodes.new("ShaderNodeTexImage")
     t_n.image = _pack(f"{name}_normal", nrm, False)
     nm = nt.nodes.new("ShaderNodeNormalMap")
-    nm.inputs["Strength"].default_value = normal_strength
+    nm.inputs["Strength"].default_value = normal_strength * (.16 if texfn in (tex_iron,tex_copper,tex_leaf,tex_pitcher) else .31)
     nt.links.new(t_n.outputs["Color"], nm.inputs["Color"])
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
@@ -411,46 +415,31 @@ def bezier(p0, p1, p2, p3, n):
     return out
 
 
-def leaf(p, spine, widths, thick=0.006, cup=0.18):
-    """Thick, slightly channelled strap leaf with a midrib. u across, v along."""
+def leaf(p, spine, widths, thick=0.006, cup=0.33):
+    """Two-sided leaf, creased about a central rib and swept at the margins."""
     fr = frames_along(spine, up_hint=Vector((0, 0, 1)))
-    cols = [-1.0, -0.5, 0.0, 0.5, 1.0]
-    top, bot = [], []
-    for i, c in enumerate(spine):
-        T, _, _ = fr[i]
-        side = T.cross(Vector((0, 0, 1)))
-        if side.length < 1e-4:
+    cols = (-1.,-.44,0.,.44,1.) if len(spine)>=7 else (-1.,0.,1.)
+    prev = None
+    last = len(spine)-1
+    for i,c in enumerate(spine):
+        v = i/last
+        tangent = fr[i][0]
+        side = tangent.cross(Vector((0,0,1)))
+        if side.length < .0001:
             side = fr[i][1]
         side.normalize()
-        up = side.cross(T).normalized()
-        w = widths[i]
-        rt, rb = [], []
-        for s in cols:
-            off = up * (cup * w * s * s)
-            base = c + side * (s * w) + off
-            rt.append(p.bm.verts.new(base + up * (thick * 0.5)))
-            rb.append(p.bm.verts.new(base - up * (thick * 0.5)))
-        top.append(rt)
-        bot.append(rb)
-    nv = len(spine) - 1
-    for i in range(nv):
-        v0, v1 = i / nv, (i + 1) / nv
-        for k in range(len(cols) - 1):
-            u0, u1 = k / 4, (k + 1) / 4
-            p.face([top[i][k], top[i][k + 1], top[i + 1][k + 1], top[i + 1][k]],
-                   [(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
-            p.face([bot[i][k + 1], bot[i][k], bot[i + 1][k], bot[i + 1][k + 1]],
-                   [(u1, v0), (u0, v0), (u0, v1), (u1, v1)])
-        p.face([bot[i][0], top[i][0], top[i + 1][0], bot[i + 1][0]],
-               [(0.0, v0), (0.01, v0), (0.01, v1), (0.0, v1)])
-        p.face([top[i][-1], bot[i][-1], bot[i + 1][-1], top[i + 1][-1]],
-               [(1.0, v0), (0.99, v0), (0.99, v1), (1.0, v1)])
-    for idx, rev in ((0, True), (nv, False)):
-        ring = top[idx] + bot[idx][::-1]
-        if rev:
-            ring = ring[::-1]
-        v = idx / nv
-        p.face(ring, [(k / (len(ring) - 1), v) for k in range(len(ring))])
+        top = side.cross(tangent).normalized()
+        width = widths[i]
+        row = []
+        for x in cols:
+            arch = cup * abs(x)**.711 - .196*x*x*x*x
+            twist = x*.264*math.sin(4.15*v+12*c.x+4*c.y)
+            row.append(p.bm.verts.new(c + width*(side*x+top*(arch+twist)+tangent*(.101*x*x))))
+        if prev:
+            for k in range(len(row)-1):
+                u0,u1 = .5+.5*cols[k], .5+.5*cols[k+1]
+                p.face([prev[k],prev[k+1],row[k+1],row[k]],[(u0,(i-1)/last),(u1,(i-1)/last),(u1,v),(u0,v)])
+        prev = row
 
 
 def displace_part(p, amp, freq, seed, along_normal=True, mask=None):
@@ -508,10 +497,10 @@ def build_ironwork(mats):
         for i in range(7):
             th = math.pi * i / 6
             c = arch_point(R_MID, th, y)
-            torus(iron, c, Vector((0, 1, 0)), RING_R, 0.011, seg_u=14, seg_v=4)
+            torus(iron, c, Vector((0, 1, 0)), RING_R, 0.015, seg_u=12, seg_v=4)
         for sx in (-1, 1):
             for zc in (0.95, 1.6):
-                torus(iron, Vector((sx * R_MID, y, zc)), Vector((0, 1, 0)), RING_R, 0.011, seg_u=14, seg_v=4)
+                torus(iron, Vector((sx * R_MID, y, zc)), Vector((0, 1, 0)), RING_R, 0.015, seg_u=12, seg_v=4)
             # cast bases and capitals around both posts
             for R in (R_OUT, R_IN):
                 m = Matrix.Translation(Vector((sx * R, y, FOOT_TOP - 0.03)))
@@ -535,7 +524,7 @@ def build_ironwork(mats):
                 spiral.append(Vector((sx * (R_IN - 0.24 + rr * math.cos(ang) * 0.9), y,
                                       SPRING_Z + 0.44 + rr * math.sin(ang))))
             spiral.insert(0, Vector((sx * (R_IN - 0.04), y, SPRING_Z + 0.5)))
-            tube(iron, spiral, 0.012, segs=4, v_scale=3.0)
+            tube(iron, spiral, 0.016, segs=4, v_scale=3.0)
     # cross bars tying the two frames
     cross_angles = [0, 45, 90, 135, 180]
     for deg in cross_angles:
@@ -558,7 +547,7 @@ def build_footings(mats):
     stone = Part()
     for sx in (-1, 1):
         for y in FRAME_Y:
-            bevel_box(stone, (sx * R_MID, y, FOOT_TOP * 0.5 - 0.001), (0.56, 0.34, FOOT_TOP + 0.002), bevel=0.02)
+            bevel_box(stone, (sx * R_MID, y, FOOT_TOP * 0.5), (0.56, 0.34, FOOT_TOP), bevel=0.02)
             bevel_box(stone, (sx * R_MID, y, FOOT_TOP + 0.012), (0.48, 0.27, 0.05), bevel=0.012)
     for x in (-1.45, 0.0, 1.45):
         bevel_box(stone, (x, 0.0, 0.08), (0.36, 0.86, 0.16), bevel=0.018)
@@ -639,19 +628,19 @@ def build_baskets(mats):
                 pts.append(C + Vector((RB * math.sin(t) * math.cos(ph), RB * math.sin(t) * math.sin(ph),
                                        -RB * math.cos(t))))
             pts[0] = pts[0] + Vector((0, 0, 0.01))
-            tube(cu, pts, 0.0055, segs=4, v_scale=4.0, caps=True)
+            tube(cu, pts, 0.008, segs=4, v_scale=4.0, caps=True)
         for t, rr, su, sv in ((math.pi / 2, 0.012, 20, 4), (1.05, 0.006, 16, 4), (0.62, 0.006, 14, 4)):
             torus(cu, C + Vector((0, 0, -RB * math.cos(t))), Vector((0, 0, 1)), RB * math.sin(t), rr,
                   seg_u=su, seg_v=sv)
         # hanger wires up to a hook ring on the crossbar
         th = math.radians(deg)
         hook_c = arch_point(R_OUT, th, 0.0) + Vector((0, 0, -0.048))
-        torus(cu, hook_c, Vector((0, 1, 0)), 0.03, 0.006, seg_u=8, seg_v=4)
+        torus(cu, hook_c, Vector((0, 1, 0)), 0.032, 0.009, seg_u=8, seg_v=4)
         knot = hook_c + Vector((0, 0, -0.028))
         for k in range(3):
             ph = 2 * math.pi * k / 3 + 0.5
             rim = C + Vector((RB * math.cos(ph), RB * math.sin(ph), 0.0))
-            tube(cu, [rim + (knot - rim) * (i / 4) for i in range(5)], 0.0045, segs=4, v_scale=4.0)
+            tube(cu, [rim + (knot - rim) * (i / 2) for i in range(3)], 0.0075, segs=4, v_scale=4.0)
         # coir and sphagnum liner with a moss crown
         prof = [(0.0, -RB + 0.002, 0.0)]
         for s in range(1, 8):
@@ -685,9 +674,22 @@ def pitcher(p, base, height, rmax, yaw, tilt, lid_open=0.95):
             (0.0, 0.66 * H, 1.0)]
     m = Matrix.Translation(base) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(tilt, 4, "X")
     lathe(p, prof, 10, m)
+    for direction in (-1,1):
+        previous = None
+        for j,(r,z,v) in enumerate(prof[1:8]):
+            a = 1.571 + direction*(.384+.091*v)
+            d = Vector((math.cos(a),math.sin(a),0))
+            axis = Vector((0,0,z))
+            w = (.042+.229*math.sin(j*.51))*R
+            row = [p.bm.verts.new(m @ (axis + d*(r-.097*R))),
+                   p.bm.verts.new(m @ (axis + d*(r+w) + Vector((.069*direction*R,0,.016*H))))]
+            if previous:
+                p.face([previous[0],row[0],row[1],previous[1]],
+                       [(.411,v-.09),(.411,v),(.463,v),(.463,v-.09)])
+            previous = row
     # lid, hinged at the back of the peristome
-    lr = 0.62 * R
-    hinge = Vector((0.0, 0.9 * R, 1.0 * H))
+    lr = .77 * R
+    hinge = Vector((0.0, 0.892 * R, .992 * H))
     d = Vector((0.0, -math.cos(lid_open), math.sin(lid_open)))
     centre = hinge + d * (lr * 0.86)
     nrm = Vector((1, 0, 0)).cross(d).normalized()
@@ -714,9 +716,9 @@ def build_plants(mats):
             if abs(bx) > 0.1 and out.x * math.copysign(1, bx) > 0.75:
                 out = Vector((math.copysign(0.6, bx), math.copysign(0.8, out.y if abs(out.y) > 1e-3 else 1.0), 0.0))
                 out.normalize()
-            reach = rng.uniform(0.45, 0.62)
-            lift = rng.uniform(0.08, 0.16)
-            s0 = C + out * 0.12 + Vector((0, 0, 0.07))
+            reach = rng.uniform(.577,.707)
+            lift = rng.uniform(.146,.262)
+            s0 = C + out * .062 + Vector((0, 0, .031))
             s1 = C + out * (0.12 + reach * 0.35) + Vector((0, 0, 0.07 + lift))
             s2 = C + out * (0.12 + reach * 0.8) + Vector((0, 0, lift * 0.6))
             s3 = C + out * (0.12 + reach) + Vector((0, 0, -rng.uniform(0.14, 0.26)))
@@ -725,7 +727,7 @@ def build_plants(mats):
             widths = []
             for i in range(n):
                 t = i / (n - 1)
-                widths.append(0.009 + 0.058 * math.sin(math.pi * min(1.0, t * 1.05)) ** 0.8 + (0.0 if t < 0.95 else -0.004))
+                widths.append(0.011 + .113 * math.sin(math.pi * min(1.0, t * 1.05)) ** 0.8 + (0.0 if t < 0.95 else -0.004))
             widths[-1] = 0.004
             leaf(leaves, spine, widths, thick=0.007)
             tip = spine[-2].lerp(spine[-1], 0.6)
@@ -736,26 +738,31 @@ def build_plants(mats):
                     a = i * 0.9
                     pts.append(tip + out * (0.02 * i) + Vector((0, 0, -0.03 * i)) +
                                Vector((math.cos(a), math.sin(a), 0)) * 0.014 * i / 6)
-                tube(stems, pts, [0.0035 - 0.0015 * i / 6 for i in range(7)], segs=4, v_scale=5.0)
+                tube(stems, pts, [0.0065 - .004 * i / 6 for i in range(7)], segs=4, v_scale=5.0)
                 continue
-            drop = rng.uniform(0.2, 0.6)
-            H = rng.uniform(0.22, 0.31)
-            Rm = H * rng.uniform(0.2, 0.24)
-            base = tip + out * rng.uniform(0.03, 0.08) + Vector((0, 0, -drop - H * 0.5))
+            drop = rng.uniform(0.306, 0.535)
+            H = rng.uniform(.344,.418)
+            Rm = H * rng.uniform(.219,.265)
+            base = tip + out * rng.uniform(.084,.127) + Vector((0, 0, -drop - H * 0.5))
             yaw = math.atan2(out.y, out.x) - math.pi / 2 + rng.uniform(-0.3, 0.3)
             attach = pitcher(pit, base, H, Rm, yaw, rng.uniform(-0.12, 0.12), lid_open=rng.uniform(0.7, 1.1))
-            low = base + Vector((0, 0, -0.05)) - out * 0.04
-            tpts = bezier(tip, tip + out * 0.05 + Vector((0, 0, -drop * 0.45)), low + Vector((0, 0, -0.03)),
+            # The tendril hangs behind the lip, curves around the bulb and
+            # joins the trap at the base, leaving the mouth open.
+            side = Vector((-out.y,out.x,0.)) * (-1 if k%2 else 1)
+            low = base - out * .13 + side * (Rm*1.712) + Vector((0,0,-.066))
+            tpts = bezier(tip, tip + side * (Rm*1.424) + Vector((0,0,-drop*.44)), low + Vector((0, 0, -0.03)),
                           attach, 8)
-            tube(stems, tpts, [0.0042 - 0.0008 * i / 7 for i in range(8)], segs=4, v_scale=5.0)
+            tube(stems, tpts, [0.0083 - 0.002 * i / 7 for i in range(8)], segs=4, v_scale=5.0)
         # short central rosette shoots
-        for k in range(2):
-            ph = math.pi * k + bi
+        for k in range(8):
+            ph = math.pi * k*.25 + bi
             out = Vector((math.cos(ph), math.sin(ph), 0.0))
-            s0 = C + Vector((0, 0, 0.08))
-            spine = bezier(s0, s0 + Vector((0, 0, 0.16)) + out * 0.03, s0 + Vector((0, 0, 0.3)) + out * 0.12,
-                           s0 + Vector((0, 0, 0.3)) + out * 0.26, 8)
-            widths = [0.007 + 0.04 * math.sin(math.pi * i / 7) for i in range(8)]
+            s0 = C + Vector((0,0,.027))
+            height = .362+.128*(k%3)+.044*math.sin(bi+k)
+            span = .499-.099*(k%3)
+            spine = bezier(s0, s0 + Vector((0, 0, 0.16)) + out * 0.03, s0 + Vector((0, 0, height*1.04)) + out * span*.47,
+                           s0 + Vector((0, 0, height-.216/(k%3+1))) + out * span, 8)
+            widths = [0.009 + .083 * math.sin(math.pi * i / 7) for i in range(8)]
             widths[-1] = 0.003
             leaf(leaves, spine, widths, thick=0.006)
     # ground rosettes rooted in the trough moss, with squat lower pitchers resting on the bed
@@ -767,24 +774,219 @@ def build_plants(mats):
             out = Vector((math.cos(ph), math.sin(ph), 0.0))
             if abs(ry + out.y * 0.36) > TROUGH["y"] - 0.1:
                 out = Vector((out.x, out.y * 0.45, 0.0)).normalized()
-            reach = rng.uniform(0.26, 0.34)
+            reach = rng.uniform(.294,.403)
             spine = bezier(Cg, Cg + out * 0.06 + Vector((0, 0, 0.16)), Cg + out * (reach * 0.75) + Vector((0, 0, 0.14)),
                            Cg + out * reach + Vector((0, 0, 0.05)), 7)
-            widths = [0.008 + 0.045 * math.sin(math.pi * i / 6) ** 0.8 for i in range(7)]
+            widths = [0.009 + .073 * math.sin(math.pi * i / 6) ** 0.8 for i in range(7)]
             widths[-1] = 0.004
             leaf(leaves, spine, widths, thick=0.006)
             if k in (0, 3):
                 tip = spine[-2].lerp(spine[-1], 0.6)
-                H = rng.uniform(0.15, 0.19)
+                H = rng.uniform(.218,.285)
                 base = tip + out * 0.1 + Vector((0, 0, 0.0))
                 base.z = bed_z + 0.03
                 yaw = math.atan2(out.y, out.x) - math.pi / 2
                 attach = pitcher(pit, base, H, H * 0.27, yaw, rng.uniform(-0.08, 0.08), lid_open=0.9)
                 tpts = bezier(tip, tip + out * 0.04 + Vector((0, 0, 0.02)), base - out * 0.05 + Vector((0, 0, -0.01)),
                               attach, 8)
-                tube(stems, tpts, [0.004 - 0.0006 * i / 7 for i in range(8)], segs=4, v_scale=5.0)
+                tube(stems, tpts, [0.0066 - .0014 * i / 7 for i in range(8)], segs=4, v_scale=5.0)
+    for i in range(13):
+        rx = -1.61+(i//2)*.542 + .04*math.sin(i)
+        ry = (-.174 if i%2 else .183) + .044*math.sin(i*2)
+        crown = Vector((rx,ry,bed_z-.028))
+        for j in range(8):
+            phase = i*.554+j*2.4
+            radial = Vector((math.cos(phase),math.sin(phase),0.))
+            height = .203+.125*math.sin(phase+1.)**2+.098*(j%2)
+            length = .112+.101*math.cos(i+3.*j)**2+.067*(j%2)
+            spine = []
+            for k in range(6):
+                t = k/5
+                spine.append(crown+radial*(length*t)+Vector((0,0,height*t*(2.18-1.37*t))))
+            leaf(leaves,spine,[.01,.033,.069,.068,.052,.002],cup=.544)
     return (finish(leaves, "Nepenthes_Leaves", mats["leaf"]), finish(pit, "Nepenthes_Pitchers", mats["pitcher"]),
             finish(stems, "Nepenthes_Tendrils", mats["leaf"]))
+
+
+from math import pi, sin, cos, sqrt, floor, atan2, hypot
+from mathutils import Vector as V, Matrix
+
+TAU = 2*pi
+X, Y, Z = V((1,0,0)), V((0,1,0)), V((0,0,1))
+GEO = {}
+GROUP = ''
+SCALE = 1.0
+
+
+def group(label):
+    global GROUP
+    GROUP = label
+
+
+def emit(m, vertices, faces, tex=None, smooth=False):
+    # Keep cohesive components together while preserving UV corners and creases.
+    pts, polys, charts, mats, soft = GEO.setdefault(GROUP, ([],[],[],[],[]))
+    start = len(pts)
+    p = [V(u) for u in vertices]
+    pts.extend(tuple(v*SCALE) for v in p)
+    for k,f in enumerate(faces):
+        polys.append(tuple(start+i for i in f))
+        mats.append(m)
+        soft.append(smooth[k] if isinstance(smooth,list) else smooth)
+        if tex is not None and tex[k] is not None:
+            charts.extend(tex[k])
+        else:
+            n = (p[f[1]]-p[f[0]]).cross(p[f[2]]-p[f[0]])
+            ax = max(range(3),key=lambda i:abs(n[i]))
+            u,v = [(1,2),(0,2),(0,1)][ax]
+            charts.extend((p[i][u]*2.5,p[i][v]*2.5) for i in f)
+
+
+def assemble():
+    for label,(pts,polys,charts,keys,soft) in GEO.items():
+        mesh = bpy.data.meshes.new(label)
+        mesh.from_pydata(pts,[],polys)
+        ids = {}
+        for k in keys:
+            if k not in ids:
+                ids[k] = len(ids)
+                mesh.materials.append(k)
+        layer = mesh.uv_layers.new(name='Grain')
+        layer.data.foreach_set('uv',[a for pair in charts for a in pair])
+        mesh.polygons.foreach_set('material_index',[ids[k] for k in keys])
+        mesh.polygons.foreach_set('use_smooth',soft)
+        mesh.update()
+        obj = bpy.data.objects.new(label,mesh)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def basis(normal):
+    w = V(normal).normalized()
+    u = (Y if abs(w.y)<.9 else Z).cross(w).normalized()
+    return u, w.cross(u), w
+
+
+def loft(m, rows, end=True, smooth=True, repeats=None, vscale=2.5, closed=False, planar=None):
+    """Skin rows of circular sections. Caps are planar and side UVs follow the surface."""
+    n = len(rows[0])
+    pts = [V(c) for ring in rows for c in ring]
+    perimeter = [0]
+    for j in range(n):
+        perimeter.append(perimeter[-1]+(pts[j]-pts[(j+1)%n]).length)
+    rep = max(1,round(perimeter[-1]*vscale)) if repeats is None else repeats
+    u = [x*rep/perimeter[-1] for x in perimeter]
+    faces, uv, shading = [],[],[]
+    v = 0
+    for k in range(len(rows)-1+int(closed)):
+        a, b = k*n, ((k+1)%len(rows))*n
+        h = v+(pts[b]-pts[a]).length*vscale
+        for j in range(n):
+            l = (j+1)%n
+            f = (a+j,a+l,b+l,b+j)
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else
+                      [(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+            shading.append(smooth[k] if isinstance(smooth,list) else smooth)
+        v = h
+    if end and not closed:
+        for f in (tuple(reversed(range(n))),tuple(range(len(pts)-n,len(pts)))):
+            faces.append(f)
+            uv.append([planar(pts[i]) for i in f] if planar else None)
+            shading.append(False)
+    emit(m,pts,faces,uv,shading)
+
+
+def turn(m, center, profile, n=32, axis=Z, closed=False, smooth=True, planar=None, phase=0):
+    u,v,w = basis(axis)
+    c = V(center)
+    dirs = [u*cos(TAU*j/n+phase)+v*sin(TAU*j/n+phase) for j in range(n)]
+    rows = [[c+h*w+r*d for d in dirs] for r,h in profile]
+    loft(m,rows,closed=closed,smooth=smooth,planar=planar)
+
+
+def axle(m, a, b, r, n=16, bevel=0):
+    a, b = V(a), V(b)
+    L = (b-a).length
+    q = min(bevel,L*.33,r*.42)
+    profile = [(r-q,0),(r,q),(r,L-q),(r-q,L)] if q else [(r,0),(r,L)]
+    turn(m,a,profile,n,b-a,smooth=(n>8))
+
+
+def drum(m, c, radius, length, n=32, axis=Z, bevel=0):
+    off = V(axis).normalized()*(length*.5)
+    axle(m,V(c)-off,V(c)+off,radius,n,bevel)
+
+
+def box(m,c,size,ch=0,rot=None):
+    a,b,h = (x*.5 for x in size)
+    c = V(c)
+    rows = []
+    cut = min(ch,a*.48,b*.48,h*.48)
+    for z,q in ([(-h,cut),(-h+cut,0),(h-cut,0),(h,cut)] if cut else [(-h,0),(h,0)]):
+        xx,yy = a-q,b-q
+        row=[]
+        for sx,sy in ((1,1),(-1,1),(-1,-1),(1,-1)):
+            if cut:
+                r = cut - q*.7
+                ends = ((xx,yy-r),(xx-r,yy))
+                if sx*sy<0: ends = ends[::-1]
+            else:
+                ends = ((xx,yy),)
+            for x,y in ends:
+                pt = V((sx*x,sy*y,z))
+                row.append(c+(rot@pt if rot else pt))
+        rows.append(row)
+    loft(m,rows,smooth=False)
+
+
+def lettering(x,y,word,size,spacing=1):
+    # Five-column engraved lettering. Origin at centre, +Y upward.
+    alphabet = {'0':(14,17,19,21,25,17,14),'1':(4,12,4,4,4,4,14),
+                '2':(14,17,1,2,4,8,31),'3':(30,1,1,14,1,1,30),
+                '4':(2,6,10,18,31,2,2),'5':(31,16,16,30,1,1,30),
+                '6':(14,16,16,30,17,17,14),'7':(31,1,2,4,4,8,8),
+                '8':(14,17,17,14,17,17,14),'9':(14,17,17,15,1,1,14),
+                'A':(14,17,17,31,17,17,17),'B':(30,17,17,30,17,17,30),
+                'C':(15,16,16,16,16,16,15),'D':(30,17,17,17,17,17,30),
+                'E':(31,16,16,30,16,16,31),'F':(31,16,16,30,16,16,16),
+                'G':(15,16,16,23,17,17,15),'H':(17,17,17,31,17,17,17),
+                'I':(31,4,4,4,4,4,31),'J':(7,2,2,2,2,18,12),
+                'K':(17,18,20,24,20,18,17),'L':(16,16,16,16,16,16,31),
+                'M':(17,27,21,21,17,17,17),'N':(17,17,25,21,19,17,17),
+                'O':(14,17,17,17,17,17,14),'P':(30,17,17,30,16,16,16),
+                'Q':(14,17,17,17,21,18,13),'R':(30,17,17,30,20,18,17),
+                'S':(15,16,16,14,1,1,30),'T':(31,4,4,4,4,4,4),
+                'U':(17,17,17,17,17,17,14),'V':(17,17,17,17,17,10,4),
+                'W':(17,17,17,21,21,21,10),'X':(17,17,10,4,10,17,17),
+                'Y':(17,17,10,4,4,4,4),'Z':(31,1,2,4,8,16,31),
+                '.':(0,0,0,0,0,0,4),' ':(0,0,0,0,0,0,0)}
+    i=floor(x/size+((5+spacing)*len(word)-spacing)*.5)
+    j=floor(3.5-y/size)
+    if not (0<=i<(5+spacing)*len(word) and 0<=j<7):
+        return False
+    k=i%(5+spacing)
+    return k<5 and (alphabet[word[i//(5+spacing)]][j] & (16>>k))
+
+
+def nameplate(m,centre,sx,sy,angle,words):
+    # The dark inlay has a physical edge and remains legible at inspection
+    # distance even on a renderer without texture filtering.
+    basis=Matrix.Rotation(angle,3,'X')
+    p=V(centre)
+    size=min(.884*sx/(len(words)*6),sy*.064)
+    for j in range(-3,4):
+        n=len(words)*6
+        start=None
+        for i in range(-n,n+2,2):
+            active=lettering(i*.5+.25,j,words,1.)
+            if start is None and active:
+                start=i
+            if start is not None and not active:
+                w=.5*(i-start)
+                loc=p+basis@V((.25*(start+i)*size,j*size,-.0008))
+                box(m,loc,(w*size,size*.998,.004),0,basis)
+                start=None
+
 
 
 def build():
@@ -802,6 +1004,15 @@ def build():
     objs = [build_ironwork(mats), build_footings(mats), build_trough(mats), build_trough_moss(mats)]
     objs += list(build_baskets(mats))
     objs += list(build_plants(mats))
+
+    GEO.clear()
+    group('Slate - botanical plate and retaining pins')
+    box(mats['copper'], (0,-.53,.324),(1.258,.033,.228),.008)
+    nameplate(mats['iron'], (0,-.547,.324),1.205,.278,pi/2,'NEPENTHES')
+    for sign in (-1,1):
+        drum(mats['iron'],(.576*sign,-.547,.324),.023,.015,9,-Y,.003)
+    assemble()
+    objs.append(bpy.data.objects['Slate - botanical plate and retaining pins'])
     tris = 0
     for ob in objs:
         ob.data.calc_loop_triangles()
@@ -810,14 +1021,14 @@ def build():
     return objs
 
 
-ALLOWED_EXT = {"KHR_texture_transform", "KHR_materials_emissive_strength"}
+ALLOWED_EXT = {"KHR_materials_clearcoat", "KHR_texture_transform", "KHR_materials_emissive_strength"}
 
 
 def export(out_path):
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td) / "b004.glb"
         bpy.ops.export_scene.gltf(
-            filepath=str(tmp), export_format="GLB", export_image_format="JPEG", export_image_quality=80,
+            filepath=str(tmp), export_format="GLB", export_image_format="JPEG", export_jpeg_quality=80,
             export_yup=True, export_apply=True, export_cameras=False, export_lights=False,
             export_animations=False, export_skins=False, export_morph=False,
         )

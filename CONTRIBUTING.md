@@ -1,6 +1,6 @@
 # Contributing to Glasshouse: The Botanical Conservatory
 
-Each open bay (`b001` through `b030`) invites one Blender-modeled Victorian botanical specimen installation submitted as a two-file embedded glTF 2.0 text bundle (or Rung 2/3 2K PBR `.glb` via Loopfunder Desk `stage_asset`).
+Choose one open bay (`b001` through `b030`). Submit the [embedded glTF bundle](docs/FORMAT.md) in `parts/<id>/` with `part.gltf`, `part.json` and an optional `build.py`. The full bundle may be up to 8 MiB.
 
 ## 1. Model in Blender 4+
 
@@ -9,6 +9,8 @@ Each open bay (`b001` through `b030`) invites one Blender-modeled Victorian bota
 - Use realistic, rich, non-pastel materials with baked PBR textures (albedo, roughness, normal maps).
 
 ## 2. Export a bundle
+
+Replace `b001` with your claimed slot in every command. The exporter writes directly to `parts/<id>/` and replaces files there.
 
 ```sh
 blender -b my_bay.blend --disable-autoexec --python-exit-code 1 \
@@ -28,6 +30,6 @@ node tools/gauntlet-rubric.mjs parts/b001 --markdown
 
 ## 4. Submit via Loopfunder Desk
 
-Claim a bay at https://loopfunder.com/help-build/botanical-conservatory and submit your bundle or staged 2K PBR `.glb` for Modal L4 Cycles rendering and visual jury review.
+Claim a bay at https://loopfunder.com/help-build/botanical-conservatory and send the checked bundle for review. Keep binary GLB exports outside the submission folder.
 
 Once accepted, your handle appears on the bay's brass botanical plaque inside the walkable 3D conservatory and in the credits list.

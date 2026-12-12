@@ -10,7 +10,7 @@ import {
   estimateObjectMemoryBytes,
   loadPartModel,
 } from './gltf-loader.js';
-import { bayPlacement, CONSERVATORY, wingAtZ } from './conservatory-layout.js';
+import { bayPlacement, CONSERVATORY, frameBay, wingAtZ } from './conservatory-layout.js';
 
 export const VIEWER_BUDGETS = Object.freeze({
   MOBILE_MAX_PIXEL_RATIO: 1.5,
@@ -209,6 +209,50 @@ function createSoilTexture() {
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(2, 2);
   return tex;
+}
+
+// The view up into the opaque lantern cap ends in a backlit botanical rose window.
+function lanternGlazing() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.translate(256, 256);
+  ctx.strokeStyle = '#213938';
+  ctx.lineWidth = 5;
+  function disk(r, color) {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.stroke();
+  }
+  disk(256, '#c9994d');
+  disk(237, '#77bbb9');
+  for (let i = 0; i < 16; i++) {
+    ctx.rotate(Math.PI / 8);
+    ctx.beginPath();
+    ctx.moveTo(51, 0);
+    ctx.bezierCurveTo(115, -18, 149, -58, 235, 0);
+    ctx.bezierCurveTo(149, 58, 115, 18, 51, 0);
+    ctx.fillStyle = i % 2 ? '#f1c672' : '#fff2c1';
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(50, 0);
+    ctx.lineTo(179, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(201, 0, 9, 0, Math.PI * 2);
+    ctx.fillStyle = '#9d452a';
+    ctx.fill();
+    ctx.stroke();
+  }
+  disk(61, '#d3a653');
+  disk(42, '#22585b');
+  disk(23, '#fff5d4');
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({ map, toneMapped: false });
 }
 
 function createConservatoryEnvironment(renderer, mood) {
@@ -469,6 +513,16 @@ function buildConservatoryShell(scene, materials) {
     rotGroup.add(plinth);
   }
 
+  // Glazed side arcs between the columns. Leave the two entrances open.
+  for (const start of [Math.PI / 8, Math.PI * 9 / 8]) {
+    const drumGlass = new THREE.Mesh(
+      new THREE.CylinderGeometry(rotR, rotR, drumH, 24, 1, true, start, Math.PI * 0.75),
+      glassMat,
+    );
+    drumGlass.position.y = drumH / 2;
+    rotGroup.add(drumGlass);
+  }
+
   // Concentric iron drum rings + upper Victorian catwalk gallery at Y = 8.9 m
   for (const ry of [8.9, drumH]) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(rotR, 0.22, 8, 32), ironMat);
@@ -524,6 +578,10 @@ function buildConservatoryShell(scene, materials) {
   cupolaRing.rotation.x = Math.PI / 2;
   cupolaRing.position.y = domeCrown - 0.3;
   rotGroup.add(cupolaRing);
+  const roseWindow = new THREE.Mesh(new THREE.RingGeometry(0, cupolaR, 64), lanternGlazing());
+  roseWindow.rotation.x = Math.PI / 2;
+  roseWindow.position.y = domeCrown - 0.32;
+  rotGroup.add(roseWindow);
 
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
@@ -596,8 +654,8 @@ function buildConservatoryShell(scene, materials) {
   for (const lz of lampZPositions) {
     lampCoords.push([-3.85, lz], [3.85, lz]);
   }
-  // Plus 4 around the Rotunda walkway
-  lampCoords.push([-5.8, 5.8], [5.8, 5.8], [-5.8, -5.8], [5.8, -5.8]);
+  // Face the gaps between displays, leaving a clear sightline down every bay axis.
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) lampCoords.push([sx * 7.6, sz * 3.15]);
 
   const postGeo = new THREE.CylinderGeometry(0.055, 0.11, 3.35, 8);
   const globeGeo = new THREE.SphereGeometry(0.24, 12, 10);
@@ -809,7 +867,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       metalness: 0.14,
       roughness: 0.12,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.47,
       side: THREE.DoubleSide,
       depthWrite: false,
     }),
@@ -849,7 +907,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   // Camera & navigation state
   let mode = 'walk'; // 'walk' | 'orbit' | 'dome' | 'overview'
   let mood = 'sun';  // 'sun' | 'dusk'
-  let autoStroll = true;
+  let autoStroll = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let strollTime = 0;
 
   // Walk state: starts near South Entrance looking north toward the Palm Rotunda
@@ -863,6 +921,7 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   let orbitTheta = 0.55;
   let orbitPhi = 1.15;
   let orbitRadius = 32;
+  let autoFrame = false;
 
   // Smooth camera transition target
   let lerpAlpha = 1;
@@ -874,28 +933,35 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
 
   let lastZoneLabel = '';
 
+  function mistDensity() {
+    return (mood === 'sun' ? 0.0046 : 0.0085) * (mode === 'overview' ? 0.42 : 1);
+  }
+
   function applyMood(nextMood) {
     mood = nextMood === 'dusk' ? 'dusk' : 'sun';
     const isSun = mood === 'sun';
-    scene.background.setHex(isSun ? 0xd5ebdf : 0x111a22);
-    scene.fog.color.setHex(isSun ? 0xd5ebdf : 0x111a22);
-    scene.fog.density = isSun ? 0.0046 : 0.0085;
+    scene.background.setHex(isSun ? 0xd5ebdf : 0x354664);
+    scene.fog.color.setHex(isSun ? 0xd5ebdf : 0x354664);
+    scene.fog.density = mistDensity();
     scene.environment = isSun ? sunEnv.texture : duskEnv.texture;
 
-    hemi.color.setHex(isSun ? 0xdaf0f8 : 0x4b6e8c);
-    hemi.groundColor.setHex(isSun ? 0x4d4638 : 0x1b211c);
-    hemi.intensity = isSun ? 0.92 : 0.42;
+    hemi.color.setHex(isSun ? 0xdaf0f8 : 0xabc1ec);
+    hemi.groundColor.setHex(isSun ? 0x4d4638 : 0x76563f);
+    hemi.intensity = isSun ? 0.92 : 0.78;
 
-    sunLight.color.setHex(isSun ? 0xfff1d6 : 0x7aa4d6);
-    sunLight.intensity = isSun ? 2.35 : 0.72;
+    sunLight.color.setHex(isSun ? 0xfff1d6 : 0xa5cbff);
+    sunLight.intensity = isSun ? 2.35 : 1.12;
     sunLight.position.set(isSun ? 34 : -26, isSun ? 48 : 34, isSun ? 22 : -24);
 
-    fillLight.intensity = isSun ? 0.65 : 0.28;
-    renderer.toneMappingExposure = isSun ? 1.06 : 1.18;
+    // Amber cross-light keeps the collection readable against the cool dusk sky.
+    fillLight.color.setHex(isSun ? 0x9bc4b2 : 0xffd198);
+    fillLight.position.set(isSun ? -28 : 18, isSun ? 24 : 16, isSun ? -36 : 26);
+    fillLight.intensity = isSun ? 0.65 : 0.86;
+    renderer.toneMappingExposure = isSun ? 1.06 : 1.28;
 
     materials.lampGlassMat.emissiveIntensity = isSun ? 0.14 : 2.8;
     for (const pt of arch.lampLights) {
-      pt.intensity = isSun ? 0.0 : 12.0;
+      pt.intensity = isSun ? 0.0 : 24.0;
     }
     arch.moteMat.color.setHex(isSun ? 0xfff5d6 : 0x9cc7d8);
     arch.moteMat.opacity = isSun ? 0.45 : 0.25;
@@ -908,80 +974,75 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     fromLook.copy(currentLook);
     toPos.copy(targetPos);
     toLook.copy(targetLook);
-    lerpAlpha = 0;
+    lerpAlpha = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0;
+  }
+
+  function orbitPosition(out = new THREE.Vector3()) {
+    return out.set(
+      orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta),
+      Math.max(1, orbitTarget.y + orbitRadius * Math.cos(orbitPhi)),
+      orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta),
+    );
+  }
+
+  function frameOrbit() {
+    if (mode === 'dome') {
+      orbitTarget.set(0, CONSERVATORY.rotundaDomeCrown - 0.3, 0);
+      orbitTheta = 0.45;
+      orbitPhi = 2.8;
+      orbitRadius = 20.3;
+    } else if (mode === 'overview') {
+      const portrait = camera.aspect < 1.25;
+      orbitTarget.set(0, 3, portrait ? 14 : 5);
+      orbitTheta = portrait ? 0.1 : 1.28;
+      orbitPhi = portrait ? 0.72 : 0.94;
+      orbitRadius = portrait ? Math.max(158, 107 / camera.aspect) : Math.max(122, 206 / camera.aspect);
+    } else if (itemsById.has(selectedId)) {
+      const pose = frameBay(itemsById.get(selectedId), camera.aspect, camera.fov);
+      orbitTarget.set(...pose.target);
+      orbitTheta = pose.theta;
+      orbitPhi = pose.phi;
+      orbitRadius = pose.radius;
+    }
   }
 
   function setMode(nextMode) {
     mode = nextMode;
-    if (mode !== 'walk') {
+    adaptFieldOfView();
+    scene.fog.density = mistDensity();
+    autoFrame = mode !== 'walk';
+    if (autoFrame) {
       autoStroll = false;
       onStrollChange?.(false);
-    }
-    if (mode === 'dome') {
-      orbitTarget.set(0, 6.2, 0);
-      orbitTheta = 0.65;
-      orbitPhi = 1.48;
-      orbitRadius = 11.8;
-      startTransition(new THREE.Vector3(6.8, 2.3, 9.6), new THREE.Vector3(0, 7.6, -2.5));
-    } else if (mode === 'overview') {
-      orbitTarget.set(0, 2.5, 0);
-      orbitTheta = 0.78;
-      orbitPhi = 0.92;
-      orbitRadius = 78;
-      startTransition(new THREE.Vector3(44, 42, 54), new THREE.Vector3(0, 2.5, 0));
-    } else if (mode === 'orbit') {
-      const sel = selectedId ? bayPlacement(selectedId) : null;
-      if (sel) {
-        orbitTarget.set(sel.x, 2.6, sel.z);
-        orbitRadius = 13.5;
-        orbitPhi = 1.18;
-      } else {
-        orbitTarget.set(0, 3.0, 12);
-        orbitRadius = 24;
-        orbitPhi = 1.15;
-      }
-      const ex = orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta);
-      const ey = orbitTarget.y + orbitRadius * Math.cos(orbitPhi);
-      const ez = orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta);
-      startTransition(new THREE.Vector3(ex, Math.max(1.2, ey), ez), orbitTarget);
-    } else if (mode === 'walk') {
-      const lookDir = new THREE.Vector3(-Math.sin(walkYaw), Math.sin(walkPitch), -Math.cos(walkYaw));
+      frameOrbit();
+      startTransition(orbitPosition(), orbitTarget);
+    } else {
+      const lookDir = new THREE.Vector3(
+        -Math.sin(walkYaw) * Math.cos(walkPitch), Math.sin(walkPitch), -Math.cos(walkYaw) * Math.cos(walkPitch),
+      );
       startTransition(walkPos, walkPos.clone().addScaledVector(lookDir, 10));
     }
+    lastZoneLabel = '';
     onModeChange?.(mode);
   }
 
-  function focusBay(id) {
+  function focusBay(id, nextMode = 'orbit') {
     const place = bayPlacement(id);
     if (!place) return;
     selectedId = id;
     updateSlotHighlights();
-
-    // Stand in the central promenade directly facing the bay
-    const standX = Math.abs(place.z) < 12 ? place.x * 0.45 : 0;
-    const standZ = Math.abs(place.z) < 12 ? place.z * 0.45 : place.z + 3.2;
-    walkPos.set(standX, 1.75, standZ);
-    const dx = place.x - standX;
-    const dz = place.z - standZ;
-    walkYaw = Math.atan2(-dx, -dz);
-    walkPitch = 0.08;
-
-    if (mode === 'orbit' || mode === 'overview' || mode === 'dome') {
-      mode = 'orbit';
-      orbitTarget.set(place.x, 2.5, place.z);
-      orbitRadius = 12.2;
-      orbitPhi = 1.18;
-      orbitTheta = Math.atan2(standX - place.x, standZ - place.z);
-      const ex = orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta);
-      const ey = orbitTarget.y + orbitRadius * Math.cos(orbitPhi);
-      const ez = orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta);
-      startTransition(new THREE.Vector3(ex, Math.max(1.4, ey), ez), orbitTarget);
-      onModeChange?.(mode);
-    } else {
+    if (nextMode === 'walk') {
       autoStroll = false;
       onStrollChange?.(false);
-      startTransition(walkPos, new THREE.Vector3(place.x, 2.4, place.z));
     }
+
+    // Keep Walk ready at eye level directly in front of the selected bay.
+    const distance = place.wing === 'Rotunda Alcove' ? 7.65 : 8.4;
+    walkPos.set(place.x + distance * Math.sin(place.facing), 1.75, place.z + distance * Math.cos(place.facing));
+    walkYaw = place.facing;
+    const height = itemsById.get(id)?.geometry?.height_m ?? 4.8;
+    walkPitch = Math.atan2(height / 2 - walkPos.y, distance);
+    setMode(nextMode);
     reconcileBayBudget();
   }
 
@@ -993,8 +1054,14 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     const fwdZ = -Math.cos(walkYaw);
     const rightX = Math.cos(walkYaw);
     const rightZ = -Math.sin(walkYaw);
-    walkPos.x = THREE.MathUtils.clamp(walkPos.x + fwdX * forward + rightX * strafe, -9.8, 9.8);
     walkPos.z = THREE.MathUtils.clamp(walkPos.z + fwdZ * forward + rightZ * strafe, -61.5, 61.5);
+    const aisle = Math.abs(walkPos.z) < 6 ? 7.5 : CONSERVATORY.aisleHalfWidth - 0.3;
+    walkPos.x = THREE.MathUtils.clamp(walkPos.x + fwdX * forward + rightX * strafe, -aisle, aisle);
+    const r = Math.hypot(walkPos.x, walkPos.z);
+    if (r > 0 && r < 4.8) {
+      walkPos.x *= 4.8 / r;
+      walkPos.z *= 4.8 / r;
+    }
     lerpAlpha = 1;
   }
 
@@ -1041,11 +1108,13 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       walkYaw -= dx * 0.0045;
       walkPitch = THREE.MathUtils.clamp(walkPitch - dy * 0.0035, -0.55, 0.85);
     } else {
+      autoFrame = false;
       orbitTheta -= dx * 0.0055;
-      orbitPhi = THREE.MathUtils.clamp(orbitPhi - dy * 0.005, 0.25, 1.54);
+      orbitPhi = THREE.MathUtils.clamp(orbitPhi - dy * 0.005, 0.25, mode === 'dome' ? 3 : 1.54);
     }
   });
 
+  renderer.domElement.addEventListener('pointercancel', () => { dragging = false; });
   renderer.domElement.addEventListener('pointerup', (e) => {
     dragging = false;
     const moved = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
@@ -1069,7 +1138,8 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     }
     e.preventDefault();
     lerpAlpha = 1;
-    orbitRadius = THREE.MathUtils.clamp(orbitRadius + e.deltaY * 0.025, 6.5, 115);
+    autoFrame = false;
+    orbitRadius = THREE.MathUtils.clamp(orbitRadius + e.deltaY * 0.025, 3.5, 185);
   }, { passive: false });
 
   const onKeyDown = (e) => {
@@ -1087,13 +1157,22 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
+  function adaptFieldOfView() {
+    camera.fov = mode === 'walk' ? THREE.MathUtils.clamp(54 / camera.aspect, 52, 68) : 52;
+    camera.updateProjectionMatrix();
+  }
+
   function resize() {
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 520;
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    adaptFieldOfView();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
     renderer.setSize(w, h, false);
+    if (autoFrame) {
+      frameOrbit();
+      lerpAlpha = 1;
+    }
   }
   resize();
   window.addEventListener('resize', resize);
@@ -1267,8 +1346,12 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     const candidates = [];
     for (const [id, node] of plateNodes.entries()) {
       const place = bayPlacement(id);
-      if (!place) { node.style.display = 'none'; continue; }
-      projVec.set(place.x, 3.3, place.z);
+      if (!place || mode !== 'walk' || (activeVisibleIds && !activeVisibleIds.has(id) && builtCatalog.has(id))) {
+        node.style.display = 'none';
+        continue;
+      }
+      const height = itemsById.get(id)?.geometry?.height_m ?? 3;
+      projVec.set(place.x, height + 0.5, place.z);
       const dist = camera.position.distanceTo(projVec);
       projVec.project(camera);
       const visible = projVec.z > -1 && projVec.z < 1 && dist < 34 && Math.abs(projVec.x) < 0.98 && Math.abs(projVec.y) < 0.96;
@@ -1380,18 +1463,15 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
       );
       camera.lookAt(currentLook);
     } else {
-      const ex = orbitTarget.x + orbitRadius * Math.sin(orbitPhi) * Math.sin(orbitTheta);
-      const ey = orbitTarget.y + orbitRadius * Math.cos(orbitPhi);
-      const ez = orbitTarget.z + orbitRadius * Math.sin(orbitPhi) * Math.cos(orbitTheta);
-      camera.position.set(ex, Math.max(1.0, ey), ez);
+      orbitPosition(camera.position);
       currentLook.copy(orbitTarget);
       camera.lookAt(currentLook);
     }
 
-    const zone = wingAtZ(camera.position.z);
+    const zone = mode === 'orbit' ? bayPlacement(selectedId)?.wing : wingAtZ(camera.position.z);
     if (zone !== lastZoneLabel) {
       lastZoneLabel = zone;
-      onZoneChange?.(zone);
+      onZoneChange?.(zone, mode === 'orbit' ? itemsById.get(selectedId) : null);
     }
 
     if (builtCatalog.size > budget.maxLoadedBays && now - lastStreamCheckMs >= 450) {
@@ -1502,6 +1582,10 @@ export function createConservatoryViewer({ container, plateLayer, onSelect, onMo
     },
     toggleStroll() {
       if (mode !== 'walk') setMode('walk');
+      if (!autoStroll) {
+        const angle = Math.acos(THREE.MathUtils.clamp(walkPos.z / 56, -1, 1));
+        strollTime = (Math.cos(walkYaw) >= 0 ? angle : 2 * Math.PI - angle) / 0.042;
+      }
       autoStroll = !autoStroll;
       onStrollChange?.(autoStroll);
       return autoStroll;

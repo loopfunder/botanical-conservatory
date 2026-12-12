@@ -83,7 +83,7 @@ function syncMoodButton(mood) {
 function updateHud(zoneText, selectedItem = null) {
   if (selectedItem) {
     const title = selectedItem.part?.title ?? selectedItem.title;
-    hudEl.textContent = `${selectedItem.wing.toUpperCase()} · ${selectedItem.id.toUpperCase()} ${title}`;
+    hudEl.textContent = `${selectedItem.id.toUpperCase()} · ${title}`;
     return;
   }
   hudEl.textContent = `${zoneText.toUpperCase()} · GLASSHOUSE PROMENADE`;
@@ -96,18 +96,25 @@ const viewer = createConservatoryViewer({
   onModeChange: syncModeButtons,
   onStrollChange: syncStrollButton,
   onMoodChange: syncMoodButton,
-  onZoneChange: (zone) => updateHud(zone),
+  onZoneChange: (zone, item) => {
+    const mode = viewer.getMode();
+    if (mode === 'overview') hudEl.textContent = 'GLASSHOUSE · FIVE WINGS';
+    else if (mode === 'dome') hudEl.textContent = 'PALM DOME · OCULUS';
+    else updateHud(zone, item);
+  },
 });
 
-function selectBay(id, { frame = false, push = false } = {}) {
+function selectBay(id, { frame = false, push = false, reveal = false } = {}) {
   const item = indexData?.items.find((it) => it.id === id);
   if (!item) return false;
   const hash = `#${id}`;
   if (push && window.location.hash !== hash) window.history.pushState(null, '', hash);
-  viewer.selectItem(id);
+  showPublished(item);
   if (frame) viewer.focusBay(id);
-  updateHud(item.wing, item);
+  else viewer.selectItem(id);
+  if (frame) updateHud(item.wing, item);
   renderInspector(item);
+  if (reveal) revealStage();
   return true;
 }
 
@@ -117,9 +124,9 @@ function selectDefaultBay() {
 }
 
 function restoreBayFromHash() {
-  const id = window.location.hash.slice(1);
+  const id = window.location.hash.slice(1).toLowerCase();
   if (!id) return false;
-  return selectBay(id, { frame: true });
+  return selectBay(id, { frame: true, reveal: true });
 }
 
 window.addEventListener('hashchange', () => {
@@ -180,14 +187,17 @@ function renderInspector(item) {
   const actions = el('div', 'insp-actions');
   const walkToBtn = el('button', 'btn btn-secondary', 'Walk to bay');
   walkToBtn.type = 'button';
-  walkToBtn.addEventListener('click', () => viewer.focusBay(item.id));
+  walkToBtn.addEventListener('click', () => {
+    showPublished(item);
+    viewer.focusBay(item.id, 'walk');
+    revealStage();
+  });
   actions.appendChild(walkToBtn);
 
   const orbitBtn = el('button', 'btn btn-secondary', 'Orbit bay');
   orbitBtn.type = 'button';
   orbitBtn.addEventListener('click', () => {
-    viewer.focusPreset('orbit');
-    viewer.focusBay(item.id);
+    selectBay(item.id, { frame: true, push: true, reveal: true });
   });
   actions.appendChild(orbitBtn);
 
@@ -208,6 +218,25 @@ function renderInspector(item) {
     ul.appendChild(el('li', '', n));
   }
   inspectorEl.append(needsHead, ul);
+}
+
+// A ticket can be many screens below the canvas. Return keyboard focus with the view.
+function revealStage() {
+  if (document.activeElement !== document.body) {
+    stageEl.tabIndex = -1;
+    stageEl.focus({ preventScroll: true });
+  }
+  stageEl.scrollIntoView({ block: 'center', inline: 'nearest' });
+}
+
+function showPublished(item) {
+  if (!item.built || !replayData || replayRangeEl.value === replayRangeEl.max) return;
+  if (replayFrame(replayData, Number(replayRangeEl.value)).ids.has(item.id)) return;
+  replayPlaying = false;
+  clearInterval(replayTimer);
+  replayPlayBtn.textContent = 'Play planting';
+  replayRangeEl.value = replayRangeEl.max;
+  applyReplayStep(replayData.events.length);
 }
 
 function renderList() {
@@ -238,7 +267,7 @@ function renderList() {
       card.appendChild(el('div', 'card-live', slotLabel(liveRow)));
     }
     card.addEventListener('click', () => {
-      selectBay(item.id, { frame: true, push: true });
+      selectBay(item.id, { frame: true, push: true, reveal: true });
     });
     listEl.appendChild(card);
   }
@@ -262,7 +291,7 @@ function renderCredits() {
       const a = makeLink(`#${encodeURIComponent(b.id)}`, `${b.id.toUpperCase()} ${b.title}`, 'credit-piece-link', false);
       a.addEventListener('click', (e) => {
         e.preventDefault();
-        selectBay(b.id, { frame: true, push: true });
+        selectBay(b.id, { frame: true, push: true, reveal: true });
       });
       li.appendChild(a);
     });
@@ -274,6 +303,10 @@ function applyReplayStep(step) {
   if (!replayData) return;
   const frame = replayFrame(replayData, step);
   viewer.setVisibleIds(frame.ids);
+  if (frame.end) {
+    replayCaptionEl.textContent = `All ${frame.ids.size} planted bays on view`;
+    return;
+  }
   replayCaptionEl.textContent = frame.event
     ? `${step} / ${replayData.events.length} · ${frame.event.id.toUpperCase()} ${frame.event.title}`
     : `0 / ${replayData.events.length} · Empty glasshouse`;
@@ -371,8 +404,9 @@ async function init() {
   renderList();
   renderCredits();
   setupReplay();
+  const loading = viewer.loadIndex(indexData);
   if (!restoreBayFromHash()) selectDefaultBay();
-  await viewer.loadIndex(indexData);
+  await loading;
   syncModeButtons(viewer.getMode());
   syncStrollButton(viewer.isStrolling());
   syncMoodButton(viewer.getMood());
