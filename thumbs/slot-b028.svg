@@ -29,7 +29,7 @@
   </g>
 
   <!-- Botanical specimen silhouette -->
-  
+
       <path d="M84,142 L96,126 L112,132 L128,122 L146,130 L156,142 Z" fill="#e2eef0" stroke="#2c5b63" stroke-width="1.15"/>
       <path d="M116,128 V82 A4,4 0 0 1 124,82 V128" fill="#2c5b63" fill-opacity="0.22" stroke="#2c5b63" stroke-width="1.2"/>
       <path d="M116,104 H107 V92 A3,3 0 0 1 113,92 V100" fill="none" stroke="#2c5b63" stroke-width="1.2"/>

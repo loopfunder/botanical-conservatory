@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">
+  <defs>
+    <clipPath id="hdr"><rect x="10" y="6" width="162" height="22"/></clipPath>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2dccb" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="180" rx="8" fill="#f6f3ea" stroke="#d5cebd" stroke-width="1"/>
+  <rect x="12" y="34" width="216" height="118" rx="4" fill="url(#grid)"/>
+
+  <g clip-path="url(#hdr)">
+    <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="8.6" font-weight="600" fill="#1e241f">B021 Weeping Jade Vine Iron…</text>
+  </g>
+  <rect x="176" y="9" width="54" height="16" rx="8" fill="#7c4c24"/>
+  <text x="203" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.5" font-weight="600" fill="#ffffff">SHOWCASE</text>
+  <line x1="12" y1="30" x2="228" y2="30" stroke="#ddd6c4" stroke-width="1"/>
+
+  <!-- Victorian iron-and-glass arched conservatory bay envelope (6m x 6m, H <= 8.5m) -->
+  <path d="M62,144 V82 A58,36 0 0 1 178,82 V144 Z" fill="#f3eadb" fill-opacity="0.46" stroke="#6c4220" stroke-width="1.35"/>
+  <path d="M74,144 V84 A46,28 0 0 1 166,84 V144" fill="none" stroke="#6c4220" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="3 2"/>
+
+  <!-- Glasshouse iron glazing mullions -->
+  <g stroke="#6c4220" stroke-opacity="0.28" stroke-width="0.8">
+    <line x1="120" y1="46" x2="120" y2="144"/>
+    <line x1="90" y1="56" x2="90" y2="144"/>
+    <line x1="150" y1="56" x2="150" y2="144"/>
+    <line x1="62" y1="84" x2="178" y2="84"/>
+  </g>
+
+  <!-- Botanical specimen silhouette -->
+
+    <path d="M90,142 V92 A30,26 0 0 1 150,92 V142" fill="none" stroke="#6c4220" stroke-width="1.5"/>
+    <path d="M96,142 V94 A24,20 0 0 1 144,94 V142" fill="none" stroke="#1f5a44" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <line x1="108" y1="78" x2="108" y2="96" stroke="#1f5a44" stroke-width="1"/>
+    <line x1="120" y1="74" x2="120" y2="94" stroke="#1f5a44" stroke-width="1"/>
+    <line x1="132" y1="78" x2="132" y2="96" stroke="#1f5a44" stroke-width="1"/>
+    <path d="M104,96 Q108,108 112,96 Z" fill="#6c4220" fill-opacity="0.35" stroke="#6c4220" stroke-width="1"/>
+    <path d="M116,94 Q120,108 124,94 Z" fill="#6c4220" fill-opacity="0.35" stroke="#6c4220" stroke-width="1"/>
+    <path d="M128,96 Q132,108 136,96 Z" fill="#6c4220" fill-opacity="0.35" stroke="#6c4220" stroke-width="1"/>
+
+  <!-- Cast-iron planting curb & datum floor -->
+  <rect x="66" y="140" width="108" height="4" fill="#6c4220" fill-opacity="0.7"/>
+  <line x1="18" y1="144" x2="222" y2="144" stroke="#6c695d" stroke-width="1.4"/>
+  <text x="56" y="54" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#52564d">H≤8.5m</text>
+  <text x="56" y="142" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#52564d">Z=0.0m</text>
+  <text x="220" y="45" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#52564d">6m × 6m</text>
+
+  <!-- Footer -->
+  <text x="12" y="168" font-family="ui-monospace,monospace" font-size="7.4" fill="#4f544a">ROTUNDA ALCOVE · 6m × 6m</text>
+  <text x="228" y="168" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.5" font-weight="600" fill="#7c4c24">BUILT</text>
+</svg>
