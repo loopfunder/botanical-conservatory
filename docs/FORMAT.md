@@ -1,17 +1,17 @@
 # Bundle Format: Glasshouse: The Botanical Conservatory
 
-Each contribution occupies one specimen bay slot at `parts/<id>/` (`b001` through `b030`), containing **up to 3 plain UTF-8 files** (`part.gltf`, `part.json`, and optional `build.py`) and at most **8 MiB (8,388,608 bytes)** in total, or a staged Rung 2/3 2K PBR `.glb` asset (up to 50 MiB).
+Submit one specimen bay (`b001–b030`) in `parts/<id>/` as a UTF-8 bundle of at most **8 MiB (8,388,608 bytes)**. Supply `part.gltf` and `part.json`. You may include `build.py` up to 64 KiB. Keep all other files outside the slot.
 
 ## Required files in `parts/<id>/`
 
 1. **`part.gltf`** — A single self-contained glTF 2.0 JSON file (`asset.version: "2.0"`), parsed with strict duplicate-key rejection:
    - Every buffer MUST be embedded via a base64 data URI (`data:application/octet-stream;base64,...` or `data:application/gltf-buffer;base64,...`) whose decoded byte length equals `buffer.byteLength`.
    - External URIs are rejected everywhere in the document.
-   - Only allowed glTF extensions: `KHR_texture_transform` and `KHR_materials_emissive_strength`.
+   - The only permitted glTF extensions are `KHR_texture_transform`, `KHR_materials_emissive_strength` and `KHR_materials_clearcoat`.
    - Must declare **exactly one scene** (`scenes.length === 1`), no cameras, lights, skins, animations, or morph targets.
    - Every mesh primitive must use triangle topology (`mode: 4`), unnormalized `VEC3` float32 `POSITION` accessors, and PBR metallic-roughness materials (`pbrMetallicRoughness` present) with at least **2 embedded baked PBR image textures** (PNG or JPEG, up to 2048 px per side).
 
-2. **`part.json`** — Strict UTF-8 JSON metadata object with five keys:
+2. **`part.json`** (required) — Use only the five keys below in strict JSON up to 8 KiB. Keep each value on one line. Use 3–100 characters for `title`, 10–240 for `note`, 2–60 for `tool` and 1–40 for `tool_version`.
 
 ```json
 {
